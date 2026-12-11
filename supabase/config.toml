@@ -1,7 +1,7 @@
-project_id = "ifagjydlsqcmetnddulb"
+project_id = "qdtspduihayzwkvozjgb"
 
 [functions.plenya-ai-brain]
 verify_jwt = false
 
-[functions.admin-users]
+[functions.plenya-admin-users]
 verify_jwt = false

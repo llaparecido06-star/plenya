@@ -142,7 +142,7 @@ const LifePhaseSelector: React.FC = () => {
       }
 
       const { error } = await supabase
-        .from('profiles')
+        .from('plenya_profiles')
         .update(updates)
         .eq('user_id', user.id);
 

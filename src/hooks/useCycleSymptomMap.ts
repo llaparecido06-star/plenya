@@ -29,7 +29,7 @@ export const useCycleSymptomMap = (cyclesCount = 3) => {
       startDate.setDate(startDate.getDate() - (totalDays - cycleLength));
 
       const { data: logs, error } = await supabase
-        .from('daily_logs')
+        .from('plenya_daily_logs')
         .select('log_date, mood, energy, stress, symptoms, cycle_phase')
         .eq('user_id', user.id)
         .gte('log_date', startDate.toISOString().split('T')[0])

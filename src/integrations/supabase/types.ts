@@ -14,7 +14,7 @@ export type Database = {
   }
   public: {
     Tables: {
-      alert_logs: {
+      plenya_alert_logs: {
         Row: {
           alert_body: string
           alert_title: string
@@ -41,7 +41,7 @@ export type Database = {
         }
         Relationships: []
       }
-      breastfeeding_logs: {
+      plenya_breastfeeding_logs: {
         Row: {
           created_at: string
           duration_minutes: number | null
@@ -77,7 +77,7 @@ export type Database = {
         }
         Relationships: []
       }
-      chat_messages: {
+      plenya_chat_messages: {
         Row: {
           content: string
           created_at: string
@@ -101,7 +101,7 @@ export type Database = {
         }
         Relationships: []
       }
-      contraceptive_history: {
+      plenya_contraceptive_history: {
         Row: {
           contraceptive_brand: string | null
           contraceptive_type: string
@@ -134,7 +134,7 @@ export type Database = {
         }
         Relationships: []
       }
-      cycle_diary: {
+      plenya_cycle_diary: {
         Row: {
           ai_analysis: string | null
           content: string
@@ -176,10 +176,10 @@ export type Database = {
         }
         Relationships: []
       }
-      daily_logs: {
+      plenya_daily_logs: {
         Row: {
           created_at: string
-          cycle_phase: Database["public"]["Enums"]["cycle_phase"] | null
+          cycle_phase: Database["public"]["Enums"]["plenya_cycle_phase"] | null
           energy: number | null
           id: string
           log_date: string
@@ -193,7 +193,7 @@ export type Database = {
         }
         Insert: {
           created_at?: string
-          cycle_phase?: Database["public"]["Enums"]["cycle_phase"] | null
+          cycle_phase?: Database["public"]["Enums"]["plenya_cycle_phase"] | null
           energy?: number | null
           id?: string
           log_date?: string
@@ -207,7 +207,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          cycle_phase?: Database["public"]["Enums"]["cycle_phase"] | null
+          cycle_phase?: Database["public"]["Enums"]["plenya_cycle_phase"] | null
           energy?: number | null
           id?: string
           log_date?: string
@@ -221,7 +221,7 @@ export type Database = {
         }
         Relationships: []
       }
-      hot_flash_logs: {
+      plenya_hot_flash_logs: {
         Row: {
           created_at: string
           duration_minutes: number | null
@@ -254,7 +254,7 @@ export type Database = {
         }
         Relationships: []
       }
-      intimacy_logs: {
+      plenya_intimacy_logs: {
         Row: {
           activity_type: string | null
           created_at: string
@@ -302,7 +302,7 @@ export type Database = {
         }
         Relationships: []
       }
-      kick_logs: {
+      plenya_kick_logs: {
         Row: {
           created_at: string
           duration_seconds: number | null
@@ -332,7 +332,7 @@ export type Database = {
         }
         Relationships: []
       }
-      login_streaks: {
+      plenya_login_streaks: {
         Row: {
           created_at: string
           id: string
@@ -353,7 +353,7 @@ export type Database = {
         }
         Relationships: []
       }
-      menopause_diary: {
+      plenya_menopause_diary: {
         Row: {
           created_at: string
           entry_date: string
@@ -389,7 +389,7 @@ export type Database = {
         }
         Relationships: []
       }
-      menopause_exams: {
+      plenya_menopause_exams: {
         Row: {
           created_at: string
           description: string | null
@@ -434,7 +434,7 @@ export type Database = {
         }
         Relationships: []
       }
-      menstruation_logs: {
+      plenya_menstruation_logs: {
         Row: {
           created_at: string
           emergency_contraception: boolean | null
@@ -464,7 +464,7 @@ export type Database = {
         }
         Relationships: []
       }
-      monthly_reports: {
+      plenya_monthly_reports: {
         Row: {
           avg_energy: number | null
           avg_mood: number | null
@@ -530,7 +530,7 @@ export type Database = {
         }
         Relationships: []
       }
-      nutrition_intake: {
+      plenya_nutrition_intake: {
         Row: {
           calories: number | null
           carbs: number | null
@@ -539,7 +539,7 @@ export type Database = {
           id: string
           intake_date: string
           meal_name: string | null
-          meal_type: Database["public"]["Enums"]["meal_type"]
+          meal_type: Database["public"]["Enums"]["plenya_meal_type"]
           protein: number | null
           user_id: string
         }
@@ -551,7 +551,7 @@ export type Database = {
           id?: string
           intake_date?: string
           meal_name?: string | null
-          meal_type: Database["public"]["Enums"]["meal_type"]
+          meal_type: Database["public"]["Enums"]["plenya_meal_type"]
           protein?: number | null
           user_id: string
         }
@@ -563,13 +563,13 @@ export type Database = {
           id?: string
           intake_date?: string
           meal_name?: string | null
-          meal_type?: Database["public"]["Enums"]["meal_type"]
+          meal_type?: Database["public"]["Enums"]["plenya_meal_type"]
           protein?: number | null
           user_id?: string
         }
         Relationships: []
       }
-      pill_logs: {
+      plenya_pill_logs: {
         Row: {
           created_at: string
           id: string
@@ -596,7 +596,7 @@ export type Database = {
         }
         Relationships: []
       }
-      postpartum_logs: {
+      plenya_postpartum_logs: {
         Row: {
           bleeding_level: number | null
           created_at: string
@@ -641,7 +641,7 @@ export type Database = {
         }
         Relationships: []
       }
-      pregnancy_appointments: {
+      plenya_pregnancy_appointments: {
         Row: {
           appointment_date: string | null
           completed_at: string | null
@@ -686,7 +686,7 @@ export type Database = {
         }
         Relationships: []
       }
-      pregnancy_diary: {
+      plenya_pregnancy_diary: {
         Row: {
           belly_photo_url: string | null
           created_at: string
@@ -728,7 +728,7 @@ export type Database = {
         }
         Relationships: []
       }
-      profiles: {
+      plenya_profiles: {
         Row: {
           alert_thresholds: Json | null
           avatar_url: string | null
@@ -854,7 +854,7 @@ export type Database = {
         }
         Relationships: []
       }
-      push_tokens: {
+      plenya_push_tokens: {
         Row: {
           created_at: string
           id: string
@@ -881,7 +881,7 @@ export type Database = {
         }
         Relationships: []
       }
-      recipe_history: {
+      plenya_recipe_history: {
         Row: {
           created_at: string
           cycle_phase: string | null
@@ -923,25 +923,25 @@ export type Database = {
         }
         Relationships: []
       }
-      user_roles: {
+      plenya_user_roles: {
         Row: {
           id: string
-          role: Database["public"]["Enums"]["app_role"]
+          role: Database["public"]["Enums"]["plenya_app_role"]
           user_id: string
         }
         Insert: {
           id?: string
-          role: Database["public"]["Enums"]["app_role"]
+          role: Database["public"]["Enums"]["plenya_app_role"]
           user_id: string
         }
         Update: {
           id?: string
-          role?: Database["public"]["Enums"]["app_role"]
+          role?: Database["public"]["Enums"]["plenya_app_role"]
           user_id?: string
         }
         Relationships: []
       }
-      workouts: {
+      plenya_workouts: {
         Row: {
           completed: boolean | null
           created_at: string
@@ -951,7 +951,7 @@ export type Database = {
           user_id: string
           workout_date: string
           workout_name: string
-          workout_type: Database["public"]["Enums"]["workout_type"]
+          workout_type: Database["public"]["Enums"]["plenya_workout_type"]
         }
         Insert: {
           completed?: boolean | null
@@ -962,7 +962,7 @@ export type Database = {
           user_id: string
           workout_date?: string
           workout_name: string
-          workout_type: Database["public"]["Enums"]["workout_type"]
+          workout_type: Database["public"]["Enums"]["plenya_workout_type"]
         }
         Update: {
           completed?: boolean | null
@@ -973,7 +973,7 @@ export type Database = {
           user_id?: string
           workout_date?: string
           workout_name?: string
-          workout_type?: Database["public"]["Enums"]["workout_type"]
+          workout_type?: Database["public"]["Enums"]["plenya_workout_type"]
         }
         Relationships: []
       }
@@ -982,20 +982,20 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      complete_tutorial: { Args: { tutorial_key: string }; Returns: undefined }
-      has_role: {
+      plenya_complete_tutorial: { Args: { tutorial_key: string }; Returns: undefined }
+      plenya_has_role: {
         Args: {
-          _role: Database["public"]["Enums"]["app_role"]
+          _role: Database["public"]["Enums"]["plenya_app_role"]
           _user_id: string
         }
         Returns: boolean
       }
     }
     Enums: {
-      app_role: "admin" | "moderator" | "user"
-      cycle_phase: "menstrual" | "folicular" | "ovulatoria" | "lutea"
-      meal_type: "cafe" | "almoco" | "jantar" | "lanche"
-      workout_type: "hiit" | "forca" | "yoga" | "mobilidade" | "cardio"
+      plenya_app_role: "admin" | "moderator" | "user"
+      plenya_cycle_phase: "menstrual" | "folicular" | "ovulatoria" | "lutea"
+      plenya_meal_type: "cafe" | "almoco" | "jantar" | "lanche"
+      plenya_workout_type: "hiit" | "forca" | "yoga" | "mobilidade" | "cardio"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -1123,10 +1123,10 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["admin", "moderator", "user"],
-      cycle_phase: ["menstrual", "folicular", "ovulatoria", "lutea"],
-      meal_type: ["cafe", "almoco", "jantar", "lanche"],
-      workout_type: ["hiit", "forca", "yoga", "mobilidade", "cardio"],
+      plenya_app_role: ["admin", "moderator", "user"],
+      plenya_cycle_phase: ["menstrual", "folicular", "ovulatoria", "lutea"],
+      plenya_meal_type: ["cafe", "almoco", "jantar", "lanche"],
+      plenya_workout_type: ["hiit", "forca", "yoga", "mobilidade", "cardio"],
     },
   },
 } as const

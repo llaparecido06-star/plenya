@@ -80,19 +80,19 @@ export const useCycleInsights = () => {
 
       const [logResult, mealsResult, workoutResult] = await Promise.all([
         supabase
-          .from('daily_logs')
+          .from('plenya_daily_logs')
           .select('log_date, mood, energy, stress, symptoms')
           .eq('user_id', user.id)
           .eq('log_date', prevDateStr)
           .maybeSingle(),
         supabase
-          .from('nutrition_intake')
+          .from('plenya_nutrition_intake')
           .select('meal_name, meal_type')
           .eq('user_id', user.id)
           .eq('intake_date', prevDateStr)
           .limit(3),
         supabase
-          .from('workouts')
+          .from('plenya_workouts')
           .select('workout_name, workout_type, completed')
           .eq('user_id', user.id)
           .eq('workout_date', prevDateStr)

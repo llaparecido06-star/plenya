@@ -79,7 +79,7 @@ const ProfileSettingsEditor: React.FC<ProfileSettingsEditorProps> = ({
     setSaving(true);
     try {
       const { error } = await supabase
-        .from('profiles')
+        .from('plenya_profiles')
         .update({
           goal: selectedGoals.join(','),
           diet_type: selectedDiet,

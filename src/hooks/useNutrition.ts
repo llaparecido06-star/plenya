@@ -4,7 +4,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
 import type { Database } from '@/integrations/supabase/types';
 
-type MealType = Database['public']['Enums']['meal_type'];
+type MealType = Database['public']['Enums']['plenya_meal_type'];
 
 interface MealEntry {
   id: string;
@@ -62,7 +62,7 @@ export const useNutrition = () => {
     const loadTodayMeals = async () => {
       try {
         const { data, error } = await supabase
-          .from('nutrition_intake')
+          .from('plenya_nutrition_intake')
           .select('*')
           .eq('user_id', user.id)
           .eq('intake_date', today)
@@ -98,7 +98,7 @@ export const useNutrition = () => {
     setSaving(true);
     try {
       const { data, error } = await supabase
-        .from('nutrition_intake')
+        .from('plenya_nutrition_intake')
         .insert({
           user_id: user.id,
           intake_date: today,
@@ -138,7 +138,7 @@ export const useNutrition = () => {
 
     try {
       const { error } = await supabase
-        .from('nutrition_intake')
+        .from('plenya_nutrition_intake')
         .delete()
         .eq('id', mealId)
         .eq('user_id', user.id);

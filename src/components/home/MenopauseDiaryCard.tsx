@@ -81,7 +81,7 @@ const MenopauseDiaryCard: React.FC = () => {
     if (!user || !open) return;
     const load = async () => {
       const { data } = await supabase
-        .from('menopause_diary')
+        .from('plenya_menopause_diary')
         .select('*')
         .eq('user_id', user.id)
         .eq('entry_date', today)
@@ -102,7 +102,7 @@ const MenopauseDiaryCard: React.FC = () => {
     setLoadingTimeline(true);
     const thirtyDaysAgo = subDays(new Date(), 30).toISOString().split('T')[0];
     const { data } = await supabase
-      .from('menopause_diary')
+      .from('plenya_menopause_diary')
       .select('*')
       .eq('user_id', user.id)
       .gte('entry_date', thirtyDaysAgo)
@@ -134,9 +134,9 @@ const MenopauseDiaryCard: React.FC = () => {
       };
 
       if (existingEntry) {
-        await supabase.from('menopause_diary').update(payload).eq('id', existingEntry.id);
+        await supabase.from('plenya_menopause_diary').update(payload).eq('id', existingEntry.id);
       } else {
-        await supabase.from('menopause_diary').insert(payload);
+        await supabase.from('plenya_menopause_diary').insert(payload);
       }
       setSaved(true);
       setTimeout(() => { setSaved(false); setOpen(false); }, 1200);

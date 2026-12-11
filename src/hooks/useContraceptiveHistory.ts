@@ -28,7 +28,7 @@ export const useContraceptiveHistory = () => {
 
       try {
         const { data, error } = await supabase
-          .from('contraceptive_history')
+          .from('plenya_contraceptive_history')
           .select('*')
           .eq('user_id', user.id)
           .order('start_date', { ascending: false });
@@ -62,7 +62,7 @@ export const useContraceptiveHistory = () => {
       try {
         // First, close any open entries (set end_date)
         const { error: updateError } = await supabase
-          .from('contraceptive_history')
+          .from('plenya_contraceptive_history')
           .update({ end_date: new Date().toISOString().split('T')[0] })
           .eq('user_id', user.id)
           .is('end_date', null);
@@ -73,7 +73,7 @@ export const useContraceptiveHistory = () => {
 
         // Insert new entry
         const { data, error } = await supabase
-          .from('contraceptive_history')
+          .from('plenya_contraceptive_history')
           .insert({
             user_id: user.id,
             contraceptive_type: entry.contraceptive_type,
@@ -107,7 +107,7 @@ export const useContraceptiveHistory = () => {
 
       try {
         const { error } = await supabase
-          .from('contraceptive_history')
+          .from('plenya_contraceptive_history')
           .delete()
           .eq('id', id)
           .eq('user_id', user.id);

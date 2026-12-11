@@ -47,7 +47,7 @@ const DUMPicker: React.FC = () => {
     const loadProfile = async () => {
       try {
         const { data, error } = await supabase
-          .from('profiles')
+          .from('plenya_profiles')
           .select('last_period_start, cycle_length')
           .eq('user_id', user.id)
           .maybeSingle();
@@ -86,7 +86,7 @@ const DUMPicker: React.FC = () => {
 
     try {
       const { error } = await supabase
-        .from('profiles')
+        .from('plenya_profiles')
         .upsert({
           user_id: user.id,
           last_period_start: toLocalDateString(selectedDate),
@@ -126,7 +126,7 @@ const DUMPicker: React.FC = () => {
 
     try {
       const { error } = await supabase
-        .from('profiles')
+        .from('plenya_profiles')
         .upsert({
           user_id: user.id,
           cycle_length: newLength,
@@ -156,7 +156,7 @@ const DUMPicker: React.FC = () => {
 
     try {
       const { error } = await supabase
-        .from('profiles')
+        .from('plenya_profiles')
         .upsert({
           user_id: user.id,
           period_duration: newDuration,
@@ -186,7 +186,7 @@ const DUMPicker: React.FC = () => {
     setSaving(true);
     try {
       const { error } = await supabase
-        .from('profiles')
+        .from('plenya_profiles')
         .upsert({
           user_id: user.id,
           last_period_start: toLocalDateString(newDUM),

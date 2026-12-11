@@ -34,7 +34,7 @@ const PremiumTrialStep: React.FC<PremiumTrialStepProps> = ({ onSkip, onCompleteB
       if (onCompleteBeforeCheckout) {
         await onCompleteBeforeCheckout();
       }
-      const { data, error } = await supabase.functions.invoke('create-checkout', {
+      const { data, error } = await supabase.functions.invoke('plenya-create-checkout', {
         body: { priceId },
       });
       if (error) throw error;

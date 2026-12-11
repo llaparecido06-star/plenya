@@ -32,7 +32,7 @@ const CycleReturnCard: React.FC = () => {
     setLoading(true);
     try {
       const { error } = await supabase
-        .from('profiles')
+        .from('plenya_profiles')
         .update({
           life_phase: 'menstruating',
           pregnancy_start_date: null,

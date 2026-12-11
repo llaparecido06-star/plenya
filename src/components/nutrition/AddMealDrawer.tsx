@@ -16,7 +16,7 @@ import { useCycle } from '@/contexts/CycleContext';
 import { useProfile } from '@/hooks/useProfile';
 import type { Database } from '@/integrations/supabase/types';
 
-type MealType = Database['public']['Enums']['meal_type'];
+type MealType = Database['public']['Enums']['plenya_meal_type'];
 
 interface MealPreset {
   id: MealType;

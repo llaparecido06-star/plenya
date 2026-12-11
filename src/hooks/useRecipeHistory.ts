@@ -41,7 +41,7 @@ export const useRecipeHistory = () => {
 
     try {
       const { data, error } = await supabase
-        .from('recipe_history')
+        .from('plenya_recipe_history')
         .select('*')
         .eq('user_id', user.id)
         .order('created_at', { ascending: false })
@@ -68,7 +68,7 @@ export const useRecipeHistory = () => {
 
     try {
       const { error } = await supabase
-        .from('recipe_history')
+        .from('plenya_recipe_history')
         .insert({
           user_id: user.id,
           recipe_name: recipe.name,
@@ -108,7 +108,7 @@ export const useRecipeHistory = () => {
 
     try {
       const { error } = await supabase
-        .from('recipe_history')
+        .from('plenya_recipe_history')
         .update({ is_favorite: !recipe.is_favorite })
         .eq('id', recipeId)
         .eq('user_id', user.id);
@@ -133,7 +133,7 @@ export const useRecipeHistory = () => {
 
     try {
       const { error } = await supabase
-        .from('recipe_history')
+        .from('plenya_recipe_history')
         .delete()
         .eq('id', recipeId)
         .eq('user_id', user.id);

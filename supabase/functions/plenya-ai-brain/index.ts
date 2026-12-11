@@ -559,9 +559,9 @@ serve(async (req) => {
     console.log('Authenticated request from user:', userId);
     // ============ END AUTHENTICATION ============
 
-    const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
-    if (!LOVABLE_API_KEY) {
-      throw new Error('LOVABLE_API_KEY is not configured');
+    const OPENAI_API_KEY = Deno.env.get('OPENAI_API_KEY');
+    if (!OPENAI_API_KEY) {
+      throw new Error('OPENAI_API_KEY is not configured');
     }
 
     const { mode, payload, language } = await req.json() as RequestPayload;
@@ -571,7 +571,7 @@ serve(async (req) => {
 
     let systemPrompt = '';
     let userContent: any = '';
-    let model = 'google/gemini-3-flash-preview';
+    let model = 'gpt-6-luna';
 
     switch (mode) {
       case 'chat': {
@@ -593,10 +593,10 @@ serve(async (req) => {
         // Add current message
         messages.push({ role: 'user', content: chatPayload.message });
 
-        const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
+        const response = await fetch('https://api.openai.com/v1/chat/completions', {
           method: 'POST',
           headers: {
-            'Authorization': `Bearer ${LOVABLE_API_KEY}`,
+            'Authorization': `Bearer ${OPENAI_API_KEY}`,
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({ model, messages, stream: false }),
@@ -604,7 +604,7 @@ serve(async (req) => {
 
         if (!response.ok) {
           const errorText = await response.text();
-          console.error('AI gateway error:', response.status, errorText);
+          console.error('OpenAI error:', response.status, errorText);
           
           if (response.status === 429) {
             return new Response(JSON.stringify({ error: 'Limite de requisições excedido. Tente novamente em alguns minutos.' }), {
@@ -616,7 +616,7 @@ serve(async (req) => {
               status: 402, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
             });
           }
-          throw new Error(`AI gateway error: ${response.status}`);
+          throw new Error(`OpenAI error: ${response.status}`);
         }
 
         const data = await response.json();
@@ -645,10 +645,10 @@ Fase do ciclo: ${trainerPayload.phase}`;
           userMessage += `\nLesões/Restrições: ${trainerPayload.injuries.join(', ')}`;
         }
 
-        const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
+        const response = await fetch('https://api.openai.com/v1/chat/completions', {
           method: 'POST',
           headers: {
-            'Authorization': `Bearer ${LOVABLE_API_KEY}`,
+            'Authorization': `Bearer ${OPENAI_API_KEY}`,
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
@@ -662,8 +662,8 @@ Fase do ciclo: ${trainerPayload.phase}`;
 
         if (!response.ok) {
           const errorText = await response.text();
-          console.error('AI gateway error:', response.status, errorText);
-          throw new Error(`AI gateway error: ${response.status}`);
+          console.error('OpenAI error:', response.status, errorText);
+          throw new Error(`OpenAI error: ${response.status}`);
         }
 
         const data = await response.json();
@@ -693,12 +693,12 @@ Fase do ciclo: ${trainerPayload.phase}`;
         systemPrompt = getNutritionScannerSystemPrompt(scanPayload.phase, scanPayload.diet_type) + langInstruction;
         
         // Use vision model for image analysis
-        model = 'google/gemini-2.5-flash';
+        model = 'gpt-6-luna';
         
-        const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
+        const response = await fetch('https://api.openai.com/v1/chat/completions', {
           method: 'POST',
           headers: {
-            'Authorization': `Bearer ${LOVABLE_API_KEY}`,
+            'Authorization': `Bearer ${OPENAI_API_KEY}`,
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
@@ -718,8 +718,8 @@ Fase do ciclo: ${trainerPayload.phase}`;
 
         if (!response.ok) {
           const errorText = await response.text();
-          console.error('AI gateway error:', response.status, errorText);
-          throw new Error(`AI gateway error: ${response.status}`);
+          console.error('OpenAI error:', response.status, errorText);
+          throw new Error(`OpenAI error: ${response.status}`);
         }
 
         const data = await response.json();
@@ -752,7 +752,7 @@ Fase do ciclo: ${trainerPayload.phase}`;
         
         if (chefPayload.image) {
           // Vision model for fridge photo
-          model = 'google/gemini-2.5-flash';
+          model = 'gpt-6-luna';
           messages.push({
             role: 'user',
             content: [
@@ -772,10 +772,10 @@ Fase do ciclo: ${trainerPayload.phase}`;
           });
         }
 
-        const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
+        const response = await fetch('https://api.openai.com/v1/chat/completions', {
           method: 'POST',
           headers: {
-            'Authorization': `Bearer ${LOVABLE_API_KEY}`,
+            'Authorization': `Bearer ${OPENAI_API_KEY}`,
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({ model, messages }),
@@ -783,8 +783,8 @@ Fase do ciclo: ${trainerPayload.phase}`;
 
         if (!response.ok) {
           const errorText = await response.text();
-          console.error('AI gateway error:', response.status, errorText);
-          throw new Error(`AI gateway error: ${response.status}`);
+          console.error('OpenAI error:', response.status, errorText);
+          throw new Error(`OpenAI error: ${response.status}`);
         }
 
         const data = await response.json();
@@ -829,10 +829,10 @@ RESPONDA APENAS COM JSON VÁLIDO:
 
 Seja realista nas estimativas. Não inclua texto fora do JSON.` + langInstruction;
 
-        const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
+        const response = await fetch('https://api.openai.com/v1/chat/completions', {
           method: 'POST',
           headers: {
-            'Authorization': `Bearer ${LOVABLE_API_KEY}`,
+            'Authorization': `Bearer ${OPENAI_API_KEY}`,
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
@@ -846,8 +846,8 @@ Seja realista nas estimativas. Não inclua texto fora do JSON.` + langInstructio
 
         if (!response.ok) {
           const errorText = await response.text();
-          console.error('AI gateway error:', response.status, errorText);
-          throw new Error(`AI gateway error: ${response.status}`);
+          console.error('OpenAI error:', response.status, errorText);
+          throw new Error(`OpenAI error: ${response.status}`);
         }
 
         const data = await response.json();
@@ -904,10 +904,10 @@ INSTRUÇÕES:
 - Seja empática, prática e baseada em ciência
 - Use linguagem acolhedora e motivacional` + langInstruction;
 
-        const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
+        const response = await fetch('https://api.openai.com/v1/chat/completions', {
           method: 'POST',
           headers: {
-            'Authorization': `Bearer ${LOVABLE_API_KEY}`,
+            'Authorization': `Bearer ${OPENAI_API_KEY}`,
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
@@ -921,8 +921,8 @@ INSTRUÇÕES:
 
         if (!response.ok) {
           const errorText = await response.text();
-          console.error('AI gateway error:', response.status, errorText);
-          throw new Error(`AI gateway error: ${response.status}`);
+          console.error('OpenAI error:', response.status, errorText);
+          throw new Error(`OpenAI error: ${response.status}`);
         }
 
         const data = await response.json();

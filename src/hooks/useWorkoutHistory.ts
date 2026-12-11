@@ -3,7 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import type { Database } from '@/integrations/supabase/types';
 
-type WorkoutType = Database['public']['Enums']['workout_type'];
+type WorkoutType = Database['public']['Enums']['plenya_workout_type'];
 
 interface WorkoutSummary {
   id: string;
@@ -32,7 +32,7 @@ export const useWorkoutHistory = () => {
       sixtyDaysAgo.setDate(sixtyDaysAgo.getDate() - 60);
 
       const { data, error } = await supabase
-        .from('workouts')
+        .from('plenya_workouts')
         .select('id, workout_date, workout_name, workout_type, completed, duration_minutes, exercises')
         .eq('user_id', user.id)
         .gte('workout_date', sixtyDaysAgo.toISOString().split('T')[0])

@@ -78,7 +78,7 @@ export const useMonthlyReport = () => {
       const today = format(new Date(), 'yyyy-MM-dd');
 
       const { data: logs } = await supabase
-        .from('daily_logs')
+        .from('plenya_daily_logs')
         .select('log_date, mood, energy, stress, symptoms')
         .eq('user_id', user.id)
         .gte('log_date', cycleStart)
@@ -86,7 +86,7 @@ export const useMonthlyReport = () => {
         .order('log_date', { ascending: true });
 
       const { data: menstruation } = await supabase
-        .from('menstruation_logs')
+        .from('plenya_menstruation_logs')
         .select('log_date, is_menstruating')
         .eq('user_id', user.id)
         .gte('log_date', cycleStart)

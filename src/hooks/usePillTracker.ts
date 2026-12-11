@@ -30,7 +30,7 @@ export const usePillTracker = () => {
       try {
         // Fetch today's log
         const { data: log, error } = await supabase
-          .from('pill_logs')
+          .from('plenya_pill_logs')
           .select('taken_at, skipped')
           .eq('user_id', user.id)
           .eq('log_date', today)
@@ -47,7 +47,7 @@ export const usePillTracker = () => {
 
         // Calculate streak (consecutive days taken)
         const { data: logs, error: streakError } = await supabase
-          .from('pill_logs')
+          .from('plenya_pill_logs')
           .select('log_date, taken_at, skipped')
           .eq('user_id', user.id)
           .order('log_date', { ascending: false })
@@ -86,7 +86,7 @@ export const usePillTracker = () => {
       const now = new Date().toISOString();
 
       const { error } = await supabase
-        .from('pill_logs')
+        .from('plenya_pill_logs')
         .upsert({
           user_id: user.id,
           log_date: today,
@@ -131,7 +131,7 @@ export const usePillTracker = () => {
 
     try {
       const { error } = await supabase
-        .from('pill_logs')
+        .from('plenya_pill_logs')
         .upsert({
           user_id: user.id,
           log_date: today,
@@ -172,7 +172,7 @@ export const usePillTracker = () => {
 
     try {
       const { error } = await supabase
-        .from('pill_logs')
+        .from('plenya_pill_logs')
         .delete()
         .eq('user_id', user.id)
         .eq('log_date', today);

@@ -45,7 +45,7 @@ const MenopauseAlertHistory: React.FC = () => {
     if (!user) return;
     const fetchAlerts = async () => {
       const { data } = await supabase
-        .from('alert_logs')
+        .from('plenya_alert_logs')
         .select('*')
         .eq('user_id', user.id)
         .order('created_at', { ascending: false })

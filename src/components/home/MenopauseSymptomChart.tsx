@@ -38,7 +38,7 @@ const MenopauseSymptomChart: React.FC = () => {
 
         // Get daily logs for this week
         const { data: logs } = await supabase
-          .from('daily_logs')
+          .from('plenya_daily_logs')
           .select('symptoms, notes')
           .eq('user_id', user.id)
           .gte('log_date', startStr)
@@ -46,7 +46,7 @@ const MenopauseSymptomChart: React.FC = () => {
 
         // Get workouts for this week
         const { data: workouts } = await supabase
-          .from('workouts')
+          .from('plenya_workouts')
           .select('id')
           .eq('user_id', user.id)
           .gte('workout_date', startStr)

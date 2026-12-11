@@ -23,7 +23,7 @@ export const useLoginStreak = (): LoginStreakData => {
     try {
       // Try to insert today's login (will fail silently if already exists due to UNIQUE constraint)
       await supabase
-        .from('login_streaks')
+        .from('plenya_login_streaks')
         .upsert(
           { user_id: user.id, login_date: today },
           { onConflict: 'user_id,login_date', ignoreDuplicates: true }
@@ -42,7 +42,7 @@ export const useLoginStreak = (): LoginStreakData => {
     try {
       // Get all login dates for the user, ordered by date descending
       const { data: logins, error } = await supabase
-        .from('login_streaks')
+        .from('plenya_login_streaks')
         .select('login_date')
         .eq('user_id', user.id)
         .order('login_date', { ascending: false });

@@ -71,7 +71,7 @@ const GestationalWeightTracker: React.FC = () => {
 
     const fetchWeights = async () => {
       const { data, error } = await supabase
-        .from('pregnancy_diary')
+        .from('plenya_pregnancy_diary')
         .select('week_number, weight, entry_date')
         .eq('user_id', user.id)
         .not('weight', 'is', null)
@@ -103,7 +103,7 @@ const GestationalWeightTracker: React.FC = () => {
 
     const today = toLocalDateString(new Date());
     const { error } = await supabase
-      .from('pregnancy_diary')
+      .from('plenya_pregnancy_diary')
       .upsert({
         user_id: user.id,
         entry_date: today,

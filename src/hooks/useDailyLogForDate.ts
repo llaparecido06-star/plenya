@@ -47,7 +47,7 @@ export const useDailyLogForDate = (date: Date) => {
       setLoading(true);
       try {
         const { data: log, error } = await supabase
-          .from('daily_logs')
+          .from('plenya_daily_logs')
           .select('*')
           .eq('user_id', user.id)
           .eq('log_date', dateStr)
@@ -85,7 +85,7 @@ export const useDailyLogForDate = (date: Date) => {
       const phase = getPhaseForDate();
 
       const { error } = await supabase
-        .from('daily_logs')
+        .from('plenya_daily_logs')
         .upsert({
           user_id: user.id,
           log_date: dateStr,

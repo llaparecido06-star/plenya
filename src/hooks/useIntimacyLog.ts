@@ -37,7 +37,7 @@ export const useIntimacyLog = (selectedDate?: Date) => {
       try {
         // Load log for target date
         const { data: targetData, error: targetError } = await supabase
-          .from('intimacy_logs')
+          .from('plenya_intimacy_logs')
           .select('*')
           .eq('user_id', user.id)
           .eq('log_date', targetDate)
@@ -62,7 +62,7 @@ export const useIntimacyLog = (selectedDate?: Date) => {
 
         // Check yesterday's log for risk detection
         const { data: yesterdayData, error: yesterdayError } = await supabase
-          .from('intimacy_logs')
+          .from('plenya_intimacy_logs')
           .select('sensation_physical, is_protected')
           .eq('user_id', user.id)
           .eq('log_date', yesterday)
@@ -103,7 +103,7 @@ export const useIntimacyLog = (selectedDate?: Date) => {
     setSaving(true);
     try {
       const { error } = await supabase
-        .from('intimacy_logs')
+        .from('plenya_intimacy_logs')
         .upsert({
           user_id: user.id,
           log_date: dateToSave,

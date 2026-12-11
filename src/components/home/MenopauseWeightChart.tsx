@@ -51,7 +51,7 @@ const MenopauseWeightChart: React.FC = () => {
     const thirtyDaysAgo = subDays(new Date(), 30).toISOString().split('T')[0];
     
     const { data: diaryData } = await supabase
-      .from('menopause_diary')
+      .from('plenya_menopause_diary')
       .select('entry_date, weight')
       .eq('user_id', user.id)
       .gte('entry_date', thirtyDaysAgo)

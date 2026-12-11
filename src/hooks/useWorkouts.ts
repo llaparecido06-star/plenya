@@ -6,7 +6,7 @@ import { useSelectedDate } from '@/contexts/SelectedDateContext';
 import { useToast } from '@/hooks/use-toast';
 import type { Database } from '@/integrations/supabase/types';
 
-type WorkoutType = Database['public']['Enums']['workout_type'];
+type WorkoutType = Database['public']['Enums']['plenya_workout_type'];
 
 interface Exercise {
   id: string;
@@ -71,7 +71,7 @@ export const useWorkouts = () => {
       setLoading(true);
       try {
         const { data, error } = await supabase
-          .from('workouts')
+          .from('plenya_workouts')
           .select('*')
           .eq('user_id', user.id)
           .eq('workout_date', dateString)
@@ -132,9 +132,9 @@ export const useWorkouts = () => {
       if (workout?.id) {
         // Update existing workout
         const { error } = await supabase
-          .from('workouts')
+          .from('plenya_workouts')
           .update({
-            exercises: exercises as unknown as Database['public']['Tables']['workouts']['Update']['exercises'],
+            exercises: exercises as unknown as Database['public']['Tables']['plenya_workouts']['Update']['exercises'],
             completed: allCompleted,
             duration_minutes: durationMinutes || null,
           })
@@ -151,13 +151,13 @@ export const useWorkouts = () => {
       } else {
         // Create new workout
         const { data, error } = await supabase
-          .from('workouts')
+          .from('plenya_workouts')
           .insert({
             user_id: user.id,
             workout_date: today,
             workout_type: workoutType,
             workout_name: workoutName,
-            exercises: exercises as unknown as Database['public']['Tables']['workouts']['Insert']['exercises'],
+            exercises: exercises as unknown as Database['public']['Tables']['plenya_workouts']['Insert']['exercises'],
             completed: allCompleted,
             duration_minutes: durationMinutes || null,
           })

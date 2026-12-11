@@ -75,7 +75,7 @@ const MenopauseExamsCard: React.FC = () => {
     setLoading(true);
     
     const { data, error } = await supabase
-      .from('menopause_exams')
+      .from('plenya_menopause_exams')
       .select('*')
       .eq('user_id', user.id)
       .order('next_due_at', { ascending: true, nullsFirst: false });
@@ -102,7 +102,7 @@ const MenopauseExamsCard: React.FC = () => {
       is_completed: false,
     }));
     
-    await supabase.from('menopause_exams').insert(examRows);
+    await supabase.from('plenya_menopause_exams').insert(examRows);
     loadExams();
   };
 
@@ -119,7 +119,7 @@ const MenopauseExamsCard: React.FC = () => {
     }
     
     const { error } = await supabase
-      .from('menopause_exams')
+      .from('plenya_menopause_exams')
       .update({
         is_completed: newCompleted,
         last_done_at: newCompleted ? today : exam.last_done_at,
@@ -144,7 +144,7 @@ const MenopauseExamsCard: React.FC = () => {
     if (!user || !newExamName.trim()) return;
     setSaving(true);
     
-    const { error } = await supabase.from('menopause_exams').insert({
+    const { error } = await supabase.from('plenya_menopause_exams').insert({
       user_id: user.id,
       exam_type: 'custom',
       exam_name: newExamName.trim(),
@@ -162,7 +162,7 @@ const MenopauseExamsCard: React.FC = () => {
   };
 
   const deleteExam = async (examId: string) => {
-    await supabase.from('menopause_exams').delete().eq('id', examId);
+    await supabase.from('plenya_menopause_exams').delete().eq('id', examId);
     setExams(prev => prev.filter(e => e.id !== examId));
     toast({ title: t('menopause.exam_deleted') });
   };

@@ -38,7 +38,7 @@ export const useNativePush = () => {
     const platform = Capacitor.getPlatform(); // 'ios' | 'android' | 'web'
     
     const { error } = await supabase
-      .from('push_tokens')
+      .from('plenya_push_tokens')
       .upsert(
         { user_id: user.id, token, platform },
         { onConflict: 'user_id,token' }

@@ -46,7 +46,7 @@ export const useProfile = () => {
 
     try {
       const { data: profile, error } = await supabase
-        .from('profiles')
+        .from('plenya_profiles')
         .select('goal, diet_type, fitness_level, full_name, date_of_birth, life_phase, pregnancy_start_date, is_trying_to_conceive, macro_protein_goal, macro_carbs_goal, macro_fat_goal, macro_calories_goal')
         .eq('user_id', user.id)
         .maybeSingle();

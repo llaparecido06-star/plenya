@@ -32,7 +32,7 @@ const MacroGoalEditor: React.FC = () => {
     setSaving(true);
     try {
       const { error } = await supabase
-        .from('profiles')
+        .from('plenya_profiles')
         .update({
           macro_protein_goal: protein,
           macro_carbs_goal: carbs,

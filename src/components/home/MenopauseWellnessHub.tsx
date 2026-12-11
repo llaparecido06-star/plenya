@@ -44,7 +44,7 @@ const MenopauseWellnessHub: React.FC<MenopauseWellnessHubProps> = ({ age }) => {
     const load = async () => {
       // Today's symptoms
       const { data } = await supabase
-        .from('daily_logs')
+        .from('plenya_daily_logs')
         .select('symptoms')
         .eq('user_id', user.id)
         .eq('log_date', today)
@@ -58,7 +58,7 @@ const MenopauseWellnessHub: React.FC<MenopauseWellnessHubProps> = ({ age }) => {
       const weekAgo = new Date();
       weekAgo.setDate(weekAgo.getDate() - 7);
       const { data: weekData } = await supabase
-        .from('daily_logs')
+        .from('plenya_daily_logs')
         .select('symptoms')
         .eq('user_id', user.id)
         .gte('log_date', weekAgo.toISOString().split('T')[0]);
@@ -98,7 +98,7 @@ const MenopauseWellnessHub: React.FC<MenopauseWellnessHubProps> = ({ age }) => {
     try {
       const today = new Date().toISOString().split('T')[0];
       const { data: existingData } = await supabase
-        .from('daily_logs')
+        .from('plenya_daily_logs')
         .select('symptoms')
         .eq('user_id', user.id)
         .eq('log_date', today)
@@ -109,7 +109,7 @@ const MenopauseWellnessHub: React.FC<MenopauseWellnessHubProps> = ({ age }) => {
       const merged = [...otherSymptoms, ...newSelected];
 
       const { error } = await supabase
-        .from('daily_logs')
+        .from('plenya_daily_logs')
         .upsert({ user_id: user.id, log_date: today, symptoms: merged }, { onConflict: 'user_id,log_date' });
 
       if (error) throw error;

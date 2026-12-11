@@ -49,7 +49,7 @@ const MenopauseWeeklySummary: React.FC = () => {
   const computeWeekData = async (startDate: string, endDate: string): Promise<WeeklyData> => {
     // Sleep data from daily_logs notes
     const { data: logs } = await supabase
-      .from('daily_logs')
+      .from('plenya_daily_logs')
       .select('notes, mood, symptoms')
       .eq('user_id', user!.id)
       .gte('log_date', startDate)
@@ -72,7 +72,7 @@ const MenopauseWeeklySummary: React.FC = () => {
 
     // Hot flashes
     const { data: flashes } = await supabase
-      .from('hot_flash_logs')
+      .from('plenya_hot_flash_logs')
       .select('intensity')
       .eq('user_id', user!.id)
       .gte('logged_at', `${startDate}T00:00:00`)
@@ -85,7 +85,7 @@ const MenopauseWeeklySummary: React.FC = () => {
 
     // Workouts
     const { data: workouts } = await supabase
-      .from('workouts')
+      .from('plenya_workouts')
       .select('workout_date')
       .eq('user_id', user!.id)
       .gte('workout_date', startDate)
@@ -96,7 +96,7 @@ const MenopauseWeeklySummary: React.FC = () => {
 
     // Weight from menopause_diary
     const { data: diary } = await supabase
-      .from('menopause_diary')
+      .from('plenya_menopause_diary')
       .select('weight, entry_date')
       .eq('user_id', user!.id)
       .gte('entry_date', startDate)

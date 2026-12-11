@@ -23,7 +23,7 @@ export const useKickCounter = () => {
     if (!user) { setLoading(false); return; }
     try {
       const { data } = await supabase
-        .from('kick_logs')
+        .from('plenya_kick_logs')
         .select('*')
         .eq('user_id', user.id)
         .order('log_date', { ascending: false })
@@ -44,7 +44,7 @@ export const useKickCounter = () => {
     if (!user) return;
     if (todayLog) {
       const { data } = await supabase
-        .from('kick_logs')
+        .from('plenya_kick_logs')
         .update({ kick_count: todayLog.kick_count + 1 })
         .eq('id', todayLog.id)
         .select()
@@ -52,7 +52,7 @@ export const useKickCounter = () => {
       if (data) setTodayLog(data as KickLog);
     } else {
       const { data } = await supabase
-        .from('kick_logs')
+        .from('plenya_kick_logs')
         .insert({ user_id: user.id, log_date: today, kick_count: 1 })
         .select()
         .single();

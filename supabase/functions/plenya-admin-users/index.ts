@@ -8,13 +8,13 @@ const corsHeaders = {
 };
 
 const ALL_USER_TABLES = [
-  'daily_logs', 'menstruation_logs', 'intimacy_logs', 'nutrition_intake',
-  'workouts', 'pill_logs', 'chat_messages', 'login_streaks',
-  'contraceptive_history', 'recipe_history', 'push_tokens',
-  'hot_flash_logs', 'cycle_diary', 'breastfeeding_logs', 'kick_logs',
-  'menopause_diary', 'menopause_exams', 'pregnancy_diary',
-  'pregnancy_appointments', 'alert_logs', 'monthly_reports',
-  'postpartum_logs', 'user_roles', 'profiles',
+  'plenya_daily_logs', 'plenya_menstruation_logs', 'plenya_intimacy_logs', 'plenya_nutrition_intake',
+  'plenya_workouts', 'plenya_pill_logs', 'plenya_chat_messages', 'plenya_login_streaks',
+  'plenya_contraceptive_history', 'plenya_recipe_history', 'plenya_push_tokens',
+  'plenya_hot_flash_logs', 'plenya_cycle_diary', 'plenya_breastfeeding_logs', 'plenya_kick_logs',
+  'plenya_menopause_diary', 'plenya_menopause_exams', 'plenya_pregnancy_diary',
+  'plenya_pregnancy_appointments', 'plenya_alert_logs', 'plenya_monthly_reports',
+  'plenya_postpartum_logs', 'plenya_user_roles', 'plenya_profiles',
 ];
 
 serve(async (req) => {
@@ -36,7 +36,7 @@ serve(async (req) => {
     if (userError || !userData.user) throw new Error("User not authenticated");
 
     const { data: roleData } = await supabase
-      .from("user_roles")
+      .from("plenya_user_roles")
       .select("role")
       .eq("user_id", userData.user.id)
       .eq("role", "admin")
@@ -55,29 +55,29 @@ serve(async (req) => {
     // ─── METRICS ───────────────────────────────────────────────
     if (action === "metrics") {
       const { count: totalUsers } = await supabase
-        .from("profiles")
+        .from("plenya_profiles")
         .select("*", { count: "exact", head: true });
 
       const { count: premiumUsers } = await supabase
-        .from("profiles")
+        .from("plenya_profiles")
         .select("*", { count: "exact", head: true })
         .eq("premium_override", true);
 
       const sevenDaysAgo = new Date();
       sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
       const { count: activeUsers } = await supabase
-        .from("login_streaks")
+        .from("plenya_login_streaks")
         .select("user_id", { count: "exact", head: true })
         .gte("login_date", sevenDaysAgo.toISOString().split("T")[0]);
 
       const { count: onboardedUsers } = await supabase
-        .from("profiles")
+        .from("plenya_profiles")
         .select("*", { count: "exact", head: true })
         .eq("onboarding_completed", true);
 
       // Life phase distribution
       const { data: phaseData } = await supabase
-        .from("profiles")
+        .from("plenya_profiles")
         .select("life_phase");
       const lifePhaseDistribution: Record<string, number> = {};
       (phaseData || []).forEach((p: any) => {
@@ -87,19 +87,19 @@ serve(async (req) => {
 
       // Content counts
       const [dailyLogs, meals, workouts, chatMsgs, intimacyLogs, menstruationLogs] = await Promise.all([
-        supabase.from("daily_logs").select("*", { count: "exact", head: true }),
-        supabase.from("nutrition_intake").select("*", { count: "exact", head: true }),
-        supabase.from("workouts").select("*", { count: "exact", head: true }),
-        supabase.from("chat_messages").select("*", { count: "exact", head: true }),
-        supabase.from("intimacy_logs").select("*", { count: "exact", head: true }),
-        supabase.from("menstruation_logs").select("*", { count: "exact", head: true }),
+        supabase.from("plenya_daily_logs").select("*", { count: "exact", head: true }),
+        supabase.from("plenya_nutrition_intake").select("*", { count: "exact", head: true }),
+        supabase.from("plenya_workouts").select("*", { count: "exact", head: true }),
+        supabase.from("plenya_chat_messages").select("*", { count: "exact", head: true }),
+        supabase.from("plenya_intimacy_logs").select("*", { count: "exact", head: true }),
+        supabase.from("plenya_menstruation_logs").select("*", { count: "exact", head: true }),
       ]);
 
       // Registrations last 30 days (by day)
       const thirtyDaysAgo = new Date();
       thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
       const { data: recentProfiles } = await supabase
-        .from("profiles")
+        .from("plenya_profiles")
         .select("created_at")
         .gte("created_at", thirtyDaysAgo.toISOString());
 
@@ -143,14 +143,14 @@ serve(async (req) => {
         const sevenDaysAgo = new Date();
         sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
         const { data: activeLogins } = await supabase
-          .from("login_streaks")
+          .from("plenya_login_streaks")
           .select("user_id")
           .gte("login_date", sevenDaysAgo.toISOString().split("T")[0]);
         activeUserIds = new Set((activeLogins || []).map((l: any) => l.user_id));
       }
 
       let profileQuery = supabase
-        .from("profiles")
+        .from("plenya_profiles")
         .select("user_id, full_name, premium_override, onboarding_completed, created_at, life_phase, goal, diet_type, fitness_level, contraceptive_type, last_period_start");
 
       if (filterPremium === "true") profileQuery = profileQuery.eq("premium_override", true);
@@ -200,7 +200,7 @@ serve(async (req) => {
 
         const userIds = authUsers.users.map((u: any) => u.id);
         const { data: unfilteredProfiles } = await supabase
-          .from("profiles")
+          .from("plenya_profiles")
           .select("user_id, full_name, premium_override, onboarding_completed, created_at, life_phase, goal, diet_type, fitness_level, contraceptive_type, last_period_start")
           .in("user_id", userIds);
         const unfilteredMap = new Map(unfilteredProfiles?.map((p: any) => [p.user_id, p]) || []);
@@ -228,15 +228,15 @@ serve(async (req) => {
       const since30 = thirtyDaysAgo.toISOString().split("T")[0];
 
       const [logins, dailyLogs, meals, workoutsData, chatMsgs, intimacy, menstruation, pillLogs, diaryEntries] = await Promise.all([
-        supabase.from("login_streaks").select("*", { count: "exact", head: true }).eq("user_id", targetId).gte("login_date", since30),
-        supabase.from("daily_logs").select("*", { count: "exact", head: true }).eq("user_id", targetId).gte("log_date", since30),
-        supabase.from("nutrition_intake").select("*", { count: "exact", head: true }).eq("user_id", targetId).gte("intake_date", since30),
-        supabase.from("workouts").select("*", { count: "exact", head: true }).eq("user_id", targetId).gte("workout_date", since30),
-        supabase.from("chat_messages").select("*", { count: "exact", head: true }).eq("user_id", targetId),
-        supabase.from("intimacy_logs").select("*", { count: "exact", head: true }).eq("user_id", targetId),
-        supabase.from("menstruation_logs").select("*", { count: "exact", head: true }).eq("user_id", targetId),
-        supabase.from("pill_logs").select("*", { count: "exact", head: true }).eq("user_id", targetId),
-        supabase.from("cycle_diary").select("*", { count: "exact", head: true }).eq("user_id", targetId),
+        supabase.from("plenya_login_streaks").select("*", { count: "exact", head: true }).eq("user_id", targetId).gte("login_date", since30),
+        supabase.from("plenya_daily_logs").select("*", { count: "exact", head: true }).eq("user_id", targetId).gte("log_date", since30),
+        supabase.from("plenya_nutrition_intake").select("*", { count: "exact", head: true }).eq("user_id", targetId).gte("intake_date", since30),
+        supabase.from("plenya_workouts").select("*", { count: "exact", head: true }).eq("user_id", targetId).gte("workout_date", since30),
+        supabase.from("plenya_chat_messages").select("*", { count: "exact", head: true }).eq("user_id", targetId),
+        supabase.from("plenya_intimacy_logs").select("*", { count: "exact", head: true }).eq("user_id", targetId),
+        supabase.from("plenya_menstruation_logs").select("*", { count: "exact", head: true }).eq("user_id", targetId),
+        supabase.from("plenya_pill_logs").select("*", { count: "exact", head: true }).eq("user_id", targetId),
+        supabase.from("plenya_cycle_diary").select("*", { count: "exact", head: true }).eq("user_id", targetId),
       ]);
 
       return new Response(JSON.stringify({
@@ -263,7 +263,7 @@ serve(async (req) => {
       const targetEmail = url.searchParams.get("email");
       if (!targetEmail) throw new Error("email required");
 
-      const stripeKey = Deno.env.get("STRIPE_SECRET_KEY");
+      const stripeKey = Deno.env.get("PLENYA_STRIPE_SECRET_KEY");
       if (!stripeKey) {
         return new Response(JSON.stringify({ subscribed: false, message: "Stripe not configured" }), {
           headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -319,7 +319,7 @@ serve(async (req) => {
       if (!user_id) throw new Error("user_id required");
 
       const { error } = await supabase
-        .from("profiles")
+        .from("plenya_profiles")
         .update({ premium_override: !!premium_override })
         .eq("user_id", user_id);
       if (error) throw error;
@@ -335,7 +335,7 @@ serve(async (req) => {
       if (!user_id) throw new Error("user_id required");
 
       const { error } = await supabase
-        .from("user_roles")
+        .from("plenya_user_roles")
         .upsert({ user_id, role: "admin" }, { onConflict: "user_id,role" });
       if (error) throw error;
 
@@ -351,7 +351,7 @@ serve(async (req) => {
       if (user_id === userData.user.id) throw new Error("Cannot revoke your own admin role");
 
       const { error } = await supabase
-        .from("user_roles")
+        .from("plenya_user_roles")
         .delete()
         .eq("user_id", user_id)
         .eq("role", "admin");

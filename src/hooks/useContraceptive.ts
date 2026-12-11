@@ -34,7 +34,7 @@ export const useContraceptive = () => {
 
       try {
         const { data: profile, error } = await supabase
-          .from('profiles')
+          .from('plenya_profiles')
           .select('contraceptive_type, contraceptive_brand, contraceptive_start_date, pill_reminder_time, contraceptive_details')
           .eq('user_id', user.id)
           .maybeSingle();
@@ -84,7 +84,7 @@ export const useContraceptive = () => {
 
         // Update profile
         const { error } = await supabase
-          .from('profiles')
+          .from('plenya_profiles')
           .update(settings)
           .eq('user_id', user.id);
 
@@ -102,14 +102,14 @@ export const useContraceptive = () => {
         if (typeChanged) {
           // Close previous entry
           await supabase
-            .from('contraceptive_history')
+            .from('plenya_contraceptive_history')
             .update({ end_date: new Date().toISOString().split('T')[0] })
             .eq('user_id', user.id)
             .is('end_date', null);
 
           // Insert new entry
           await supabase
-            .from('contraceptive_history')
+            .from('plenya_contraceptive_history')
             .insert({
               user_id: user.id,
               contraceptive_type: newType,

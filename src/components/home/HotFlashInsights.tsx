@@ -50,7 +50,7 @@ const HotFlashInsights: React.FC = () => {
 
     // Fetch last 4 weeks
     const { data: allLogs } = await supabase
-      .from('hot_flash_logs')
+      .from('plenya_hot_flash_logs')
       .select('id, logged_at, intensity, duration_minutes, trigger')
       .eq('user_id', user.id)
       .gte('logged_at', fourWeeksAgo)

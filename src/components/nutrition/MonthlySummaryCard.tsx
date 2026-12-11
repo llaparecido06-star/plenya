@@ -34,13 +34,13 @@ const MonthlySummaryCard: React.FC = () => {
 
       const [currentRes, prevRes] = await Promise.all([
         supabase
-          .from('nutrition_intake')
+          .from('plenya_nutrition_intake')
           .select('intake_date, calories, protein, carbs, fat')
           .eq('user_id', user.id)
           .gte('intake_date', firstOfMonth)
           .lte('intake_date', today),
         supabase
-          .from('nutrition_intake')
+          .from('plenya_nutrition_intake')
           .select('intake_date, calories')
           .eq('user_id', user.id)
           .gte('intake_date', firstOfPrev)

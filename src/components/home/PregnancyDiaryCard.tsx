@@ -61,7 +61,7 @@ const PregnancyDiaryCard: React.FC = () => {
     if (!user || !open) return;
     const load = async () => {
       const { data } = await supabase
-        .from('pregnancy_diary')
+        .from('plenya_pregnancy_diary')
         .select('*')
         .eq('user_id', user.id)
         .eq('entry_date', today)
@@ -102,20 +102,20 @@ const PregnancyDiaryCard: React.FC = () => {
 
       // Delete old photo if exists
       if (bellyPhotoUrl) {
-        const oldPath = bellyPhotoUrl.split('/belly-photos/')[1]?.split('?')[0];
+        const oldPath = bellyPhotoUrl.split('/plenya-belly-photos/')[1]?.split('?')[0];
         if (oldPath) {
-          await supabase.storage.from('belly-photos').remove([decodeURIComponent(oldPath)]);
+          await supabase.storage.from('plenya-belly-photos').remove([decodeURIComponent(oldPath)]);
         }
       }
 
       const { error: uploadError } = await supabase.storage
-        .from('belly-photos')
+        .from('plenya-belly-photos')
         .upload(filePath, file, { upsert: true });
 
       if (uploadError) throw uploadError;
 
       const { data: signedData } = await supabase.storage
-        .from('belly-photos')
+        .from('plenya-belly-photos')
         .createSignedUrl(filePath, 365 * 24 * 60 * 60);
 
       if (signedData?.signedUrl) {
@@ -133,9 +133,9 @@ const PregnancyDiaryCard: React.FC = () => {
   const handleRemovePhoto = async () => {
     if (!user || !bellyPhotoUrl) return;
     try {
-      const oldPath = bellyPhotoUrl.split('/belly-photos/')[1]?.split('?')[0];
+      const oldPath = bellyPhotoUrl.split('/plenya-belly-photos/')[1]?.split('?')[0];
       if (oldPath) {
-        await supabase.storage.from('belly-photos').remove([decodeURIComponent(oldPath)]);
+        await supabase.storage.from('plenya-belly-photos').remove([decodeURIComponent(oldPath)]);
       }
       setBellyPhotoUrl(null);
     } catch (err) {
@@ -159,9 +159,9 @@ const PregnancyDiaryCard: React.FC = () => {
       };
 
       if (existingEntry) {
-        await supabase.from('pregnancy_diary').update(payload).eq('id', existingEntry.id);
+        await supabase.from('plenya_pregnancy_diary').update(payload).eq('id', existingEntry.id);
       } else {
-        await supabase.from('pregnancy_diary').insert(payload);
+        await supabase.from('plenya_pregnancy_diary').insert(payload);
       }
       setSaved(true);
       setTimeout(() => { setSaved(false); setOpen(false); }, 1200);

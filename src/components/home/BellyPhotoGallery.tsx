@@ -25,7 +25,7 @@ const BellyPhotoGallery: React.FC = () => {
     if (!user) return;
     const fetch = async () => {
       const { data } = await supabase
-        .from('pregnancy_diary')
+        .from('plenya_pregnancy_diary')
         .select('id, entry_date, week_number, belly_photo_url, mood')
         .eq('user_id', user.id)
         .not('belly_photo_url', 'is', null)

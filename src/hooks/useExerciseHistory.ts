@@ -21,7 +21,7 @@ export const useExerciseHistory = () => {
 
     try {
       const { data, error } = await supabase
-        .from('workouts')
+        .from('plenya_workouts')
         .select('exercises, workout_date')
         .eq('user_id', user.id)
         .order('workout_date', { ascending: false })

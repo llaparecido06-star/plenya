@@ -38,7 +38,7 @@ export const useLifePhase = (): LifePhaseData => {
 
       try {
         const { data: profile, error } = await supabase
-          .from('profiles')
+          .from('plenya_profiles')
           .select('life_phase, pregnancy_start_date, is_trying_to_conceive, date_of_birth')
           .eq('user_id', user.id)
           .maybeSingle();

@@ -24,7 +24,7 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
 
       try {
         const { data, error } = await supabase
-          .from('profiles')
+          .from('plenya_profiles')
           .select('onboarding_completed')
           .eq('user_id', user.id)
           .single();
@@ -62,7 +62,7 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
 
   // Not authenticated - redirect to auth
   if (!user) {
-    return <Navigate to="/auth" state={{ from: location }} replace />;
+    return <Navigate to={location.pathname === '/' ? '/welcome' : '/auth'} state={{ from: location }} replace />;
   }
 
   // Authenticated but onboarding not completed - redirect to onboarding

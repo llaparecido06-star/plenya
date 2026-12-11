@@ -160,7 +160,7 @@ const BirthPlanCard: React.FC = () => {
     y += disclaimer.length * 5 + 8;
 
     doc.setFontSize(8);
-    doc.text('Gerado por Plenya — plenya.lovable.app', pageWidth / 2, y, { align: 'center' });
+    doc.text('Gerado por Plenya — meuplenya.com.br', pageWidth / 2, y, { align: 'center' });
 
     return doc;
   };

@@ -29,7 +29,7 @@ export const useMenstruationLog = () => {
       twelveMonthsAgo.setMonth(twelveMonthsAgo.getMonth() - 12);
 
       const { data, error } = await supabase
-        .from('menstruation_logs')
+        .from('plenya_menstruation_logs')
         .select('log_date, is_menstruating, emergency_contraception')
         .eq('user_id', user.id)
         .gte('log_date', toLocalDateString(twelveMonthsAgo));
@@ -94,7 +94,7 @@ export const useMenstruationLog = () => {
 
       // Update profile with new DUM
       const { error } = await supabase
-        .from('profiles')
+        .from('plenya_profiles')
         .update({ last_period_start: currentPeriodStart })
         .eq('user_id', user.id);
 
@@ -125,7 +125,7 @@ export const useMenstruationLog = () => {
       if (isCurrentlyMenstruating) {
         // Remove the entry
         const { error } = await supabase
-          .from('menstruation_logs')
+          .from('plenya_menstruation_logs')
           .delete()
           .eq('user_id', user.id)
           .eq('log_date', dateStr);
@@ -140,7 +140,7 @@ export const useMenstruationLog = () => {
       } else {
         // Add entry
         const { error } = await supabase
-          .from('menstruation_logs')
+          .from('plenya_menstruation_logs')
           .upsert({
             user_id: user.id,
             log_date: dateStr,
@@ -192,7 +192,7 @@ export const useMenstruationLog = () => {
 
     try {
       const { error } = await supabase
-        .from('menstruation_logs')
+        .from('plenya_menstruation_logs')
         .upsert({
           user_id: user.id,
           log_date: dateStr,

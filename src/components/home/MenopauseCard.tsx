@@ -30,7 +30,7 @@ const MenopauseCard: React.FC<MenopauseCardProps> = ({ age }) => {
       
       const today = new Date().toISOString().split('T')[0];
       const { data, error } = await supabase
-        .from('daily_logs')
+        .from('plenya_daily_logs')
         .select('symptoms')
         .eq('user_id', user.id)
         .eq('log_date', today)
@@ -64,7 +64,7 @@ const MenopauseCard: React.FC<MenopauseCardProps> = ({ age }) => {
       
       // First, get existing symptoms to merge (preserve non-menopause symptoms)
       const { data: existingData } = await supabase
-        .from('daily_logs')
+        .from('plenya_daily_logs')
         .select('symptoms')
         .eq('user_id', user.id)
         .eq('log_date', today)
@@ -76,7 +76,7 @@ const MenopauseCard: React.FC<MenopauseCardProps> = ({ age }) => {
       const mergedSymptoms = [...otherSymptoms, ...newSelected];
       
       const { error } = await supabase
-        .from('daily_logs')
+        .from('plenya_daily_logs')
         .upsert({
           user_id: user.id,
           log_date: today,

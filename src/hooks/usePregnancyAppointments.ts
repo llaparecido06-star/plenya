@@ -40,7 +40,7 @@ export const usePregnancyAppointments = () => {
     if (!user) { setLoading(false); return; }
     try {
       const { data } = await supabase
-        .from('pregnancy_appointments')
+        .from('plenya_pregnancy_appointments')
         .select('*')
         .eq('user_id', user.id)
         .order('trimester', { ascending: true })
@@ -56,7 +56,7 @@ export const usePregnancyAppointments = () => {
           is_custom: false,
         }));
         const { data: inserted } = await supabase
-          .from('pregnancy_appointments')
+          .from('plenya_pregnancy_appointments')
           .insert(toInsert)
           .select();
         if (inserted) setAppointments(inserted as Appointment[]);
@@ -73,7 +73,7 @@ export const usePregnancyAppointments = () => {
     if (!apt) return;
     const newVal = !apt.is_completed;
     await supabase
-      .from('pregnancy_appointments')
+      .from('plenya_pregnancy_appointments')
       .update({ is_completed: newVal, completed_at: newVal ? new Date().toISOString() : null })
       .eq('id', id);
     setAppointments(prev => prev.map(a => a.id === id ? { ...a, is_completed: newVal, completed_at: newVal ? new Date().toISOString() : null } : a));

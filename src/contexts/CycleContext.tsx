@@ -132,7 +132,7 @@ export const CycleProvider: React.FC<{ children: ReactNode }> = ({ children }) =
 
     try {
       const { data: profile, error } = await supabase
-        .from('profiles')
+        .from('plenya_profiles')
         .select('last_period_start, cycle_length, period_duration')
         .eq('user_id', user.id)
         .maybeSingle();
@@ -198,7 +198,7 @@ export const CycleProvider: React.FC<{ children: ReactNode }> = ({ children }) =
         {
           event: 'UPDATE',
           schema: 'public',
-          table: 'profiles',
+          table: 'plenya_profiles',
           filter: `user_id=eq.${user.id}`,
         },
         (payload) => {

@@ -34,13 +34,13 @@ const DeleteAccountButton: React.FC = () => {
     try {
       // Delete all user data from every table
       const tables = [
-        'daily_logs', 'menstruation_logs', 'intimacy_logs', 'nutrition_intake',
-        'workouts', 'pill_logs', 'chat_messages', 'login_streaks',
-        'contraceptive_history', 'recipe_history', 'push_tokens',
-        'hot_flash_logs', 'cycle_diary', 'breastfeeding_logs', 'kick_logs',
-        'menopause_diary', 'menopause_exams', 'pregnancy_diary',
-        'pregnancy_appointments', 'alert_logs', 'monthly_reports',
-        'postpartum_logs', 'profiles',
+        'plenya_daily_logs', 'plenya_menstruation_logs', 'plenya_intimacy_logs', 'plenya_nutrition_intake',
+        'plenya_workouts', 'plenya_pill_logs', 'plenya_chat_messages', 'plenya_login_streaks',
+        'plenya_contraceptive_history', 'plenya_recipe_history', 'plenya_push_tokens',
+        'plenya_hot_flash_logs', 'plenya_cycle_diary', 'plenya_breastfeeding_logs', 'plenya_kick_logs',
+        'plenya_menopause_diary', 'plenya_menopause_exams', 'plenya_pregnancy_diary',
+        'plenya_pregnancy_appointments', 'plenya_alert_logs', 'plenya_monthly_reports',
+        'plenya_postpartum_logs', 'plenya_profiles',
       ];
       for (const table of tables) {
         await supabase.from(table as any).delete().eq('user_id', user.id);

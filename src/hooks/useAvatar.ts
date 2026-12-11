@@ -15,7 +15,7 @@ export const useAvatar = () => {
 
     try {
       const { data, error } = await supabase
-        .from('profiles')
+        .from('plenya_profiles')
         .select('avatar_url')
         .eq('user_id', user.id)
         .maybeSingle();

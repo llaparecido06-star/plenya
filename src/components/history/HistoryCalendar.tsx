@@ -58,7 +58,7 @@ const HistoryCalendar: React.FC<HistoryCalendarProps> = ({ onClose, onDaySelect 
     sixtyDaysAgo.setDate(sixtyDaysAgo.getDate() - 60);
     
     const { data, error } = await supabase
-      .from('intimacy_logs')
+      .from('plenya_intimacy_logs')
       .select('log_date, sensation_physical')
       .eq('user_id', user.id)
       .gte('log_date', sixtyDaysAgo.toISOString().split('T')[0]);
@@ -304,7 +304,7 @@ const HistoryCalendar: React.FC<HistoryCalendarProps> = ({ onClose, onDaySelect 
 
       for (const dateStr of datesToRemove) {
         await supabase
-          .from('menstruation_logs')
+          .from('plenya_menstruation_logs')
           .delete()
           .eq('user_id', user.id)
           .eq('log_date', dateStr);
@@ -341,7 +341,7 @@ const HistoryCalendar: React.FC<HistoryCalendarProps> = ({ onClose, onDaySelect 
 
         // Update period duration in profile
         await supabase
-          .from('profiles')
+          .from('plenya_profiles')
           .update({ period_duration: newDuration })
           .eq('user_id', user.id);
 

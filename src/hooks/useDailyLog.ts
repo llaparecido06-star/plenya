@@ -38,7 +38,7 @@ export const useDailyLog = () => {
     const loadTodayLog = async () => {
       try {
         const { data: log, error } = await supabase
-          .from('daily_logs')
+          .from('plenya_daily_logs')
           .select('*')
           .eq('user_id', user.id)
           .eq('log_date', today)
@@ -94,7 +94,7 @@ export const useDailyLog = () => {
       console.log('[DailyLog] Attempting to save:', payload);
       
       const { data: result, error } = await supabase
-        .from('daily_logs')
+        .from('plenya_daily_logs')
         .upsert(payload, {
           onConflict: 'user_id,log_date',
         })

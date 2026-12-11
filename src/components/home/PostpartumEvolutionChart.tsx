@@ -28,7 +28,7 @@ const PostpartumEvolutionChart: React.FC = () => {
     if (!user) return;
     const load = async () => {
       const { data: logs } = await supabase
-        .from('postpartum_logs')
+        .from('plenya_postpartum_logs')
         .select('log_date, bleeding_level, pain_level, mood')
         .eq('user_id', user.id)
         .order('log_date', { ascending: true });

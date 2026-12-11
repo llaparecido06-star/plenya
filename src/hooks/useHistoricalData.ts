@@ -64,17 +64,17 @@ export const useHistoricalData = (): HistoricalDataResult => {
 
       const [logsResult, mealsResult, workoutsResult] = await Promise.all([
         supabase
-          .from('daily_logs')
+          .from('plenya_daily_logs')
           .select('log_date')
           .eq('user_id', user.id)
           .gte('log_date', thirtyDaysAgo.toISOString().split('T')[0]),
         supabase
-          .from('nutrition_intake')
+          .from('plenya_nutrition_intake')
           .select('intake_date')
           .eq('user_id', user.id)
           .gte('intake_date', thirtyDaysAgo.toISOString().split('T')[0]),
         supabase
-          .from('workouts')
+          .from('plenya_workouts')
           .select('workout_date')
           .eq('user_id', user.id)
           .gte('workout_date', thirtyDaysAgo.toISOString().split('T')[0]),
@@ -103,19 +103,19 @@ export const useHistoricalData = (): HistoricalDataResult => {
     try {
       const [logResult, mealsResult, workoutResult] = await Promise.all([
         supabase
-          .from('daily_logs')
+          .from('plenya_daily_logs')
           .select('*')
           .eq('user_id', user.id)
           .eq('log_date', dateStr)
           .maybeSingle(),
         supabase
-          .from('nutrition_intake')
+          .from('plenya_nutrition_intake')
           .select('*')
           .eq('user_id', user.id)
           .eq('intake_date', dateStr)
           .order('created_at', { ascending: true }),
         supabase
-          .from('workouts')
+          .from('plenya_workouts')
           .select('*')
           .eq('user_id', user.id)
           .eq('workout_date', dateStr)

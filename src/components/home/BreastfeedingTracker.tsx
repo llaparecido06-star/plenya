@@ -34,7 +34,7 @@ const BreastfeedingTracker: React.FC = () => {
   const fetchLogs = useCallback(async () => {
     if (!user) return;
     const { data } = await supabase
-      .from('breastfeeding_logs')
+      .from('plenya_breastfeeding_logs')
       .select('*')
       .eq('user_id', user.id)
       .eq('log_date', today)
@@ -65,7 +65,7 @@ const BreastfeedingTracker: React.FC = () => {
     const minutes = Math.max(1, Math.round(elapsed / 60));
     
     if (!user) return;
-    await supabase.from('breastfeeding_logs').insert({
+    await supabase.from('plenya_breastfeeding_logs').insert({
       user_id: user.id,
       log_date: today,
       feed_type: 'breast',
@@ -79,7 +79,7 @@ const BreastfeedingTracker: React.FC = () => {
 
   const logBottle = async () => {
     if (!user) return;
-    await supabase.from('breastfeeding_logs').insert({
+    await supabase.from('plenya_breastfeeding_logs').insert({
       user_id: user.id,
       log_date: today,
       feed_type: 'bottle',

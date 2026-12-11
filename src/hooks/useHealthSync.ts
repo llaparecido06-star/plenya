@@ -105,7 +105,7 @@ export const useHealthSync = () => {
       let count = 0;
       for (const sample of samples) {
         const { data: existing } = await supabase
-          .from('daily_logs')
+          .from('plenya_daily_logs')
           .select('notes')
           .eq('user_id', userId)
           .eq('log_date', sample.date)
@@ -124,7 +124,7 @@ export const useHealthSync = () => {
         notesObj.sleep_source = 'health_connect';
 
         const { error } = await supabase
-          .from('daily_logs')
+          .from('plenya_daily_logs')
           .upsert({
             user_id: userId,
             log_date: sample.date,

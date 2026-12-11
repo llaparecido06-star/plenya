@@ -277,7 +277,7 @@ const Onboarding: React.FC = () => {
     if (lifePhase === 'pregnant') {
       updateData.pregnancy_start_date = pregnancyStartDate ? toLocalDateString(pregnancyStartDate) : null;
     }
-    const { error } = await supabase.from('profiles').update(updateData).eq('user_id', user.id);
+    const { error } = await supabase.from('plenya_profiles').update(updateData).eq('user_id', user.id);
     if (error) throw error;
     await refreshCycleData();
   };

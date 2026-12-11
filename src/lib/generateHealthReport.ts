@@ -163,12 +163,12 @@ export async function fetchReportData(userId: string, days: number = 30): Promis
     nutritionRes,
     workoutsRes,
   ] = await Promise.all([
-    supabase.from('profiles').select('*').eq('user_id', userId).single(),
-    supabase.from('daily_logs').select('*').eq('user_id', userId).gte('log_date', startDateStr).lte('log_date', endDateStr).order('log_date', { ascending: true }),
-    supabase.from('menstruation_logs').select('*').eq('user_id', userId).gte('log_date', startDateStr).lte('log_date', endDateStr).order('log_date', { ascending: false }),
-    supabase.from('intimacy_logs').select('*').eq('user_id', userId).gte('log_date', startDateStr).lte('log_date', endDateStr).order('log_date', { ascending: false }),
-    supabase.from('nutrition_intake').select('*').eq('user_id', userId).gte('intake_date', startDateStr).lte('intake_date', endDateStr).order('intake_date', { ascending: false }),
-    supabase.from('workouts').select('*').eq('user_id', userId).gte('workout_date', startDateStr).lte('workout_date', endDateStr).order('workout_date', { ascending: false }),
+    supabase.from('plenya_profiles').select('*').eq('user_id', userId).single(),
+    supabase.from('plenya_daily_logs').select('*').eq('user_id', userId).gte('log_date', startDateStr).lte('log_date', endDateStr).order('log_date', { ascending: true }),
+    supabase.from('plenya_menstruation_logs').select('*').eq('user_id', userId).gte('log_date', startDateStr).lte('log_date', endDateStr).order('log_date', { ascending: false }),
+    supabase.from('plenya_intimacy_logs').select('*').eq('user_id', userId).gte('log_date', startDateStr).lte('log_date', endDateStr).order('log_date', { ascending: false }),
+    supabase.from('plenya_nutrition_intake').select('*').eq('user_id', userId).gte('intake_date', startDateStr).lte('intake_date', endDateStr).order('intake_date', { ascending: false }),
+    supabase.from('plenya_workouts').select('*').eq('user_id', userId).gte('workout_date', startDateStr).lte('workout_date', endDateStr).order('workout_date', { ascending: false }),
   ]);
 
   // Merge profile full_name with user_metadata fallback

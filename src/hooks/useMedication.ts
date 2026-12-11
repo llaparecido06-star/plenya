@@ -32,7 +32,7 @@ export const useMedication = () => {
 
       try {
         const { data: profile, error } = await supabase
-          .from('profiles')
+          .from('plenya_profiles')
           .select('medication_name, medication_type, medication_last_taken, medication_frequency_days')
           .eq('user_id', user.id)
           .single();
@@ -76,7 +76,7 @@ export const useMedication = () => {
 
       try {
         const { error } = await supabase
-          .from('profiles')
+          .from('plenya_profiles')
           .update({
             medication_name: name,
             medication_type: type,
@@ -120,7 +120,7 @@ export const useMedication = () => {
       setSaving(true);
       try {
         const { error } = await supabase
-          .from('profiles')
+          .from('plenya_profiles')
           .update({ medication_last_taken: date } as any)
           .eq('user_id', user.id);
 
@@ -150,7 +150,7 @@ export const useMedication = () => {
       setSaving(true);
       try {
         const { error } = await supabase
-          .from('profiles')
+          .from('plenya_profiles')
           .update({ medication_frequency_days: days } as any)
           .eq('user_id', user.id);
 

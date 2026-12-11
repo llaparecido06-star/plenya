@@ -38,11 +38,11 @@ const PostpartumWeeklySummaryCard: React.FC = () => {
         const twoWeeksAgoStr = format(twoWeeksAgo, 'yyyy-MM-dd');
 
         const [postpartumRes, feedingRes, prevPostpartumRes] = await Promise.all([
-          supabase.from('postpartum_logs').select('mood, pain_level, bleeding_level, sleep_hours, first_period_returned, log_date')
+          supabase.from('plenya_postpartum_logs').select('mood, pain_level, bleeding_level, sleep_hours, first_period_returned, log_date')
             .eq('user_id', user.id).gte('log_date', weekAgoStr).lte('log_date', todayStr),
-          supabase.from('breastfeeding_logs').select('id')
+          supabase.from('plenya_breastfeeding_logs').select('id')
             .eq('user_id', user.id).gte('log_date', weekAgoStr).lte('log_date', todayStr),
-          supabase.from('postpartum_logs').select('mood')
+          supabase.from('plenya_postpartum_logs').select('mood')
             .eq('user_id', user.id).gte('log_date', twoWeeksAgoStr).lt('log_date', weekAgoStr),
         ]);
 

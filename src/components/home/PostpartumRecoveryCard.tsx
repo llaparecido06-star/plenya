@@ -30,7 +30,7 @@ const PostpartumRecoveryCard: React.FC = () => {
     if (!user) return;
     const load = async () => {
       const { data } = await supabase
-        .from('postpartum_logs')
+        .from('plenya_postpartum_logs')
         .select('*')
         .eq('user_id', user.id)
         .eq('log_date', today)
@@ -54,7 +54,7 @@ const PostpartumRecoveryCard: React.FC = () => {
     const dayBefore = toLocalDateString(subDays(new Date(), 2));
 
     const { data: recentLogs } = await supabase
-      .from('postpartum_logs')
+      .from('plenya_postpartum_logs')
       .select('log_date, bleeding_level, pain_level')
       .eq('user_id', user.id)
       .in('log_date', [yesterday, dayBefore])
@@ -78,7 +78,7 @@ const PostpartumRecoveryCard: React.FC = () => {
     if (!user) return;
     setLoading(true);
     try {
-      const { error } = await supabase.from('postpartum_logs').upsert({
+      const { error } = await supabase.from('plenya_postpartum_logs').upsert({
         user_id: user.id,
         log_date: today,
         bleeding_level: bleeding,
@@ -87,7 +87,7 @@ const PostpartumRecoveryCard: React.FC = () => {
       }, { onConflict: 'user_id,log_date' });
 
       if (error) {
-        await supabase.from('postpartum_logs').insert({
+        await supabase.from('plenya_postpartum_logs').insert({
           user_id: user.id,
           log_date: today,
           bleeding_level: bleeding,

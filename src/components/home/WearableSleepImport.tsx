@@ -92,7 +92,7 @@ const WearableSleepImport: React.FC = () => {
     for (const entry of entries) {
       try {
         const { data: existing } = await supabase
-          .from('daily_logs')
+          .from('plenya_daily_logs')
           .select('notes')
           .eq('user_id', user.id)
           .eq('log_date', entry.date)
@@ -109,7 +109,7 @@ const WearableSleepImport: React.FC = () => {
         notesObj.sleep_source = 'wearable';
 
         const { error } = await supabase
-          .from('daily_logs')
+          .from('plenya_daily_logs')
           .upsert({
             user_id: user.id,
             log_date: entry.date,

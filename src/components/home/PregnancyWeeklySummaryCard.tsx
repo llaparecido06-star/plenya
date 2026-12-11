@@ -41,14 +41,14 @@ const PregnancyWeeklySummaryCard: React.FC = () => {
         const twoWeeksAgoStr = format(twoWeeksAgo, 'yyyy-MM-dd');
 
         const [diaryRes, kicksRes, apptRes, prevDiaryRes] = await Promise.all([
-          supabase.from('pregnancy_diary').select('mood, weight, symptoms, entry_date')
+          supabase.from('plenya_pregnancy_diary').select('mood, weight, symptoms, entry_date')
             .eq('user_id', user.id).gte('entry_date', weekAgoStr).lte('entry_date', todayStr),
-          supabase.from('kick_logs').select('kick_count, log_date')
+          supabase.from('plenya_kick_logs').select('kick_count, log_date')
             .eq('user_id', user.id).gte('log_date', weekAgoStr).lte('log_date', todayStr),
-          supabase.from('pregnancy_appointments').select('id')
+          supabase.from('plenya_pregnancy_appointments').select('id')
             .eq('user_id', user.id).eq('is_completed', true)
             .gte('completed_at', weekAgo.toISOString()),
-          supabase.from('pregnancy_diary').select('mood')
+          supabase.from('plenya_pregnancy_diary').select('mood')
             .eq('user_id', user.id).gte('entry_date', twoWeeksAgoStr).lt('entry_date', weekAgoStr),
         ]);
 

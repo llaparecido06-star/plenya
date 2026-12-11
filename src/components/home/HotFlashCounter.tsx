@@ -78,7 +78,7 @@ const HotFlashCounter: React.FC = () => {
 
     // Get today's count
     const { data: todayData } = await supabase
-      .from('hot_flash_logs')
+      .from('plenya_hot_flash_logs')
       .select('id, intensity')
       .eq('user_id', user.id)
       .gte('logged_at', todayStart)
@@ -88,7 +88,7 @@ const HotFlashCounter: React.FC = () => {
 
     // Get week data
     const { data: weekData } = await supabase
-      .from('hot_flash_logs')
+      .from('plenya_hot_flash_logs')
       .select('id, intensity, logged_at, duration_minutes, trigger')
       .eq('user_id', user.id)
       .gte('logged_at', weekAgo)
@@ -109,7 +109,7 @@ const HotFlashCounter: React.FC = () => {
     if (!user) return;
     setSaving(true);
     
-    const { error } = await supabase.from('hot_flash_logs').insert({
+    const { error } = await supabase.from('plenya_hot_flash_logs').insert({
       user_id: user.id,
       intensity: 3,
       logged_at: new Date().toISOString(),
@@ -128,7 +128,7 @@ const HotFlashCounter: React.FC = () => {
     if (!user) return;
     setSaving(true);
     
-    const { error } = await supabase.from('hot_flash_logs').insert({
+    const { error } = await supabase.from('plenya_hot_flash_logs').insert({
       user_id: user.id,
       intensity: intensity[0],
       duration_minutes: duration[0],

@@ -77,7 +77,7 @@ const GymLogFAB: React.FC = () => {
 
     setIsSaving(true);
     try {
-      const { error } = await supabase.from('workouts').insert({
+      const { error } = await supabase.from('plenya_workouts').insert({
         user_id: user.id,
         workout_name: 'Treino Livre',
         workout_type: 'forca' as const,

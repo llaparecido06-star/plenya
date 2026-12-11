@@ -37,8 +37,8 @@ const MonthlyWorkoutSummary: React.FC = () => {
       const lastOfPrev = new Date(now.getFullYear(), now.getMonth(), 0).toISOString().split('T')[0];
 
       const [curRes, prevRes] = await Promise.all([
-        supabase.from('workouts').select('workout_date, workout_type, duration_minutes, completed').eq('user_id', user.id).gte('workout_date', firstOfMonth).lte('workout_date', today),
-        supabase.from('workouts').select('id').eq('user_id', user.id).gte('workout_date', firstOfPrev).lte('workout_date', lastOfPrev),
+        supabase.from('plenya_workouts').select('workout_date, workout_type, duration_minutes, completed').eq('user_id', user.id).gte('workout_date', firstOfMonth).lte('workout_date', today),
+        supabase.from('plenya_workouts').select('id').eq('user_id', user.id).gte('workout_date', firstOfPrev).lte('workout_date', lastOfPrev),
       ]);
 
       const workouts = (curRes.data || []).filter(w => w.completed !== false);

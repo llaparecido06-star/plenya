@@ -12,7 +12,7 @@ export const usePregnancyDiarySymptoms = () => {
     const fetchRecent = async () => {
       const today = toLocalDateString(new Date());
       const { data } = await supabase
-        .from('pregnancy_diary')
+        .from('plenya_pregnancy_diary')
         .select('symptoms')
         .eq('user_id', user.id)
         .order('entry_date', { ascending: false })

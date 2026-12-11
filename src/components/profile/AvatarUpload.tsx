@@ -74,15 +74,15 @@ const AvatarUpload: React.FC<AvatarUploadProps> = ({
 
       // Delete old avatar if exists
       if (currentAvatarUrl) {
-        const oldPath = currentAvatarUrl.split('/avatars/')[1]?.split('?')[0];
+        const oldPath = currentAvatarUrl.split('/plenya-avatars/')[1]?.split('?')[0];
         if (oldPath) {
-          await supabase.storage.from('avatars').remove([oldPath]);
+          await supabase.storage.from('plenya-avatars').remove([oldPath]);
         }
       }
 
       // Upload new avatar
       const { error: uploadError } = await supabase.storage
-        .from('avatars')
+        .from('plenya-avatars')
         .upload(fileName, croppedBlob, { 
           upsert: true,
           contentType: 'image/jpeg'
@@ -92,7 +92,7 @@ const AvatarUpload: React.FC<AvatarUploadProps> = ({
 
       // Get signed URL (valid for 1 year)
       const { data: signedData, error: signedError } = await supabase.storage
-        .from('avatars')
+        .from('plenya-avatars')
         .createSignedUrl(fileName, 60 * 60 * 24 * 365); // 1 year expiry
 
       if (signedError || !signedData?.signedUrl) {
@@ -103,7 +103,7 @@ const AvatarUpload: React.FC<AvatarUploadProps> = ({
 
       // Update profile with new avatar URL
       const { error: updateError } = await supabase
-        .from('profiles')
+        .from('plenya_profiles')
         .update({ avatar_url: signedUrl })
         .eq('user_id', user.id);
 
@@ -138,14 +138,14 @@ const AvatarUpload: React.FC<AvatarUploadProps> = ({
 
     try {
       // Delete from storage
-      const oldPath = currentAvatarUrl.split('/avatars/')[1]?.split('?')[0];
+      const oldPath = currentAvatarUrl.split('/plenya-avatars/')[1]?.split('?')[0];
       if (oldPath) {
-        await supabase.storage.from('avatars').remove([oldPath]);
+        await supabase.storage.from('plenya-avatars').remove([oldPath]);
       }
 
       // Update profile
       const { error } = await supabase
-        .from('profiles')
+        .from('plenya_profiles')
         .update({ avatar_url: null })
         .eq('user_id', user.id);
 

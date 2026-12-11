@@ -146,7 +146,7 @@ const Admin: React.FC = () => {
   }, [user, authLoading]);
 
   const fetchMetrics = useCallback(async () => {
-    const { data, error } = await supabase.functions.invoke('admin-users?action=metrics');
+    const { data, error } = await supabase.functions.invoke('plenya-admin-users?action=metrics');
     if (!error && data) setMetrics(data);
   }, []);
 
@@ -157,7 +157,7 @@ const Admin: React.FC = () => {
     if (filterPremium) params.set('premium', 'true');
     if (filterActive) params.set('active', 'true');
     if (filterLifePhase) params.set('life_phase', filterLifePhase);
-    const { data, error } = await supabase.functions.invoke(`admin-users?${params.toString()}`);
+    const { data, error } = await supabase.functions.invoke(`plenya-admin-users?${params.toString()}`);
     if (!error && data) {
       setUsers(data.users || []);
       setTotalUsers(data.total || 0);
@@ -171,7 +171,7 @@ const Admin: React.FC = () => {
 
   const togglePremium = async (userId: string, currentValue: boolean) => {
     setTogglingId(userId);
-    const { error } = await supabase.functions.invoke('admin-users?action=toggle-premium', {
+    const { error } = await supabase.functions.invoke('plenya-admin-users?action=toggle-premium', {
       method: 'POST', body: { user_id: userId, premium_override: !currentValue },
     });
     if (error) {
@@ -194,8 +194,8 @@ const Admin: React.FC = () => {
 
     // Fetch subscription and stats in parallel
     const [subRes, statsRes] = await Promise.all([
-      supabase.functions.invoke(`admin-users?action=user-subscription&email=${encodeURIComponent(u.email)}`),
-      supabase.functions.invoke(`admin-users?action=user-stats&user_id=${u.id}`),
+      supabase.functions.invoke(`plenya-admin-users?action=user-subscription&email=${encodeURIComponent(u.email)}`),
+      supabase.functions.invoke(`plenya-admin-users?action=user-stats&user_id=${u.id}`),
     ]);
     if (!subRes.error && subRes.data) setSubInfo(subRes.data);
     if (!statsRes.error && statsRes.data) setUserStats(statsRes.data);
@@ -206,7 +206,7 @@ const Admin: React.FC = () => {
   const handleDeleteUser = async () => {
     if (!deleteTarget) return;
     setDeleting(true);
-    const { error } = await supabase.functions.invoke('admin-users?action=delete-user', {
+    const { error } = await supabase.functions.invoke('plenya-admin-users?action=delete-user', {
       method: 'POST', body: { user_id: deleteTarget.id },
     });
     if (error) {

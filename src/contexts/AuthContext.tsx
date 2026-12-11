@@ -29,7 +29,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   const checkSubscription = useCallback(async () => {
     try {
-      const { data, error } = await supabase.functions.invoke('check-subscription');
+      const { data, error } = await supabase.functions.invoke('plenya-check-subscription');
       if (error) throw error;
       setSubscribed(data?.subscribed ?? false);
       setCurrentPlan(getPlanByProductId(data?.product_id ?? null));

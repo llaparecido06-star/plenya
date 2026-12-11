@@ -56,7 +56,7 @@ export const useCycleComparator = () => {
       const startDate = subDays(new Date(), 90);
       
       const { data: logs, error } = await supabase
-        .from('daily_logs')
+        .from('plenya_daily_logs')
         .select('log_date, mood, energy, stress, symptoms')
         .eq('user_id', user.id)
         .gte('log_date', format(startDate, 'yyyy-MM-dd'))

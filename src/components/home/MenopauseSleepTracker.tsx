@@ -28,7 +28,7 @@ const MenopauseSleepTracker: React.FC = () => {
       
       // Check today's log
       const { data: todayData } = await supabase
-        .from('daily_logs')
+        .from('plenya_daily_logs')
         .select('notes')
         .eq('user_id', user.id)
         .eq('log_date', today)
@@ -49,7 +49,7 @@ const MenopauseSleepTracker: React.FC = () => {
       const weekAgo = new Date();
       weekAgo.setDate(weekAgo.getDate() - 7);
       const { data: weekData } = await supabase
-        .from('daily_logs')
+        .from('plenya_daily_logs')
         .select('notes')
         .eq('user_id', user.id)
         .gte('log_date', weekAgo.toISOString().split('T')[0]);
@@ -75,7 +75,7 @@ const MenopauseSleepTracker: React.FC = () => {
 
     // Get existing log to preserve other data
     const { data: existing } = await supabase
-      .from('daily_logs')
+      .from('plenya_daily_logs')
       .select('notes')
       .eq('user_id', user.id)
       .eq('log_date', today)
@@ -91,7 +91,7 @@ const MenopauseSleepTracker: React.FC = () => {
     notesObj.sleep_wake_ups = wakeUps;
 
     const { error } = await supabase
-      .from('daily_logs')
+      .from('plenya_daily_logs')
       .upsert({
         user_id: user.id,
         log_date: today,

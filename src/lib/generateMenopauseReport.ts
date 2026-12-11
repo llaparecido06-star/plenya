@@ -91,11 +91,11 @@ export async function fetchMenopauseReportData(userId: string, days: number = 30
   const startDateISO = subDays(new Date(), days).toISOString();
 
   const [profileRes, diaryRes, hfRes, dailyRes, workoutsRes] = await Promise.all([
-    supabase.from('profiles').select('full_name, date_of_birth, hrt_type, hrt_start_date').eq('user_id', userId).single(),
-    supabase.from('menopause_diary').select('entry_date, mood, weight, symptoms, notes').eq('user_id', userId).gte('entry_date', startDate).order('entry_date', { ascending: true }),
-    supabase.from('hot_flash_logs').select('logged_at, intensity, duration_minutes, trigger').eq('user_id', userId).gte('logged_at', startDateISO).order('logged_at', { ascending: true }),
-    supabase.from('daily_logs').select('log_date, mood, energy, stress, symptoms, notes').eq('user_id', userId).gte('log_date', startDate).order('log_date', { ascending: true }),
-    supabase.from('workouts').select('workout_date, workout_type, duration_minutes, completed').eq('user_id', userId).gte('workout_date', startDate).order('workout_date', { ascending: true }),
+    supabase.from('plenya_profiles').select('full_name, date_of_birth, hrt_type, hrt_start_date').eq('user_id', userId).single(),
+    supabase.from('plenya_menopause_diary').select('entry_date, mood, weight, symptoms, notes').eq('user_id', userId).gte('entry_date', startDate).order('entry_date', { ascending: true }),
+    supabase.from('plenya_hot_flash_logs').select('logged_at, intensity, duration_minutes, trigger').eq('user_id', userId).gte('logged_at', startDateISO).order('logged_at', { ascending: true }),
+    supabase.from('plenya_daily_logs').select('log_date, mood, energy, stress, symptoms, notes').eq('user_id', userId).gte('log_date', startDate).order('log_date', { ascending: true }),
+    supabase.from('plenya_workouts').select('workout_date, workout_type, duration_minutes, completed').eq('user_id', userId).gte('workout_date', startDate).order('workout_date', { ascending: true }),
   ]);
 
   return {

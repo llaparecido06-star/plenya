@@ -83,7 +83,7 @@ const HRTTracker: React.FC = () => {
     setLoading(true);
     
     const { data } = await supabase
-      .from('profiles')
+      .from('plenya_profiles')
       .select('hrt_type, hrt_start_date, hrt_frequency_days, hrt_last_taken')
       .eq('user_id', user.id)
       .single();
@@ -102,7 +102,7 @@ const HRTTracker: React.FC = () => {
     setSaving(true);
     
     const { error } = await supabase
-      .from('profiles')
+      .from('plenya_profiles')
       .update({
         hrt_type: hrtType,
         hrt_frequency_days: frequency,
@@ -131,7 +131,7 @@ const HRTTracker: React.FC = () => {
     const today = format(new Date(), 'yyyy-MM-dd');
     
     const { error } = await supabase
-      .from('profiles')
+      .from('plenya_profiles')
       .update({ hrt_last_taken: today })
       .eq('user_id', user.id);
     

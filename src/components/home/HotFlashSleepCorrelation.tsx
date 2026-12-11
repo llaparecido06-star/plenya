@@ -37,7 +37,7 @@ const HotFlashSleepCorrelation: React.FC = () => {
 
     // Get hot flash logs
     const { data: flashes } = await supabase
-      .from('hot_flash_logs')
+      .from('plenya_hot_flash_logs')
       .select('logged_at, intensity, trigger')
       .eq('user_id', user.id)
       .gte('logged_at', weekAgo);
@@ -45,7 +45,7 @@ const HotFlashSleepCorrelation: React.FC = () => {
     // Get sleep data from daily_logs notes
     const weekAgoDate = subDays(new Date(), 7).toISOString().split('T')[0];
     const { data: sleepLogs } = await supabase
-      .from('daily_logs')
+      .from('plenya_daily_logs')
       .select('notes')
       .eq('user_id', user.id)
       .gte('log_date', weekAgoDate);

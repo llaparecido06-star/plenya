@@ -30,7 +30,7 @@ export const useRecentMealsWithMood = () => {
       sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
 
       const { data: meals, error: mealsError } = await supabase
-        .from('nutrition_intake')
+        .from('plenya_nutrition_intake')
         .select('id, meal_name, meal_type, intake_date, calories')
         .eq('user_id', user.id)
         .gte('intake_date', sevenDaysAgo.toISOString().split('T')[0])
@@ -55,7 +55,7 @@ export const useRecentMealsWithMood = () => {
 
       // Fetch daily logs for those dates
       const { data: logs, error: logsError } = await supabase
-        .from('daily_logs')
+        .from('plenya_daily_logs')
         .select('log_date, mood, energy')
         .eq('user_id', user.id)
         .in('log_date', uniqueDates);

@@ -36,7 +36,7 @@ const MenopauseAlertSettings: React.FC = () => {
     if (!user) return;
     const load = async () => {
       const { data } = await supabase
-        .from('profiles')
+        .from('plenya_profiles')
         .select('alert_thresholds')
         .eq('user_id', user.id)
         .maybeSingle();
@@ -55,7 +55,7 @@ const MenopauseAlertSettings: React.FC = () => {
     setSaving(true);
 
     const { error } = await supabase
-      .from('profiles')
+      .from('plenya_profiles')
       .update({ alert_thresholds: JSON.parse(JSON.stringify(thresholds)) })
       .eq('user_id', user.id);
 

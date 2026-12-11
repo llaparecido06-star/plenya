@@ -34,7 +34,7 @@ const Planos: React.FC = () => {
   const handleSubscribe = async (priceId: string) => {
     setLoadingPlan(priceId);
     try {
-      const { data, error } = await supabase.functions.invoke('create-checkout', {
+      const { data, error } = await supabase.functions.invoke('plenya-create-checkout', {
         body: { priceId },
       });
       if (error) throw error;
@@ -49,7 +49,7 @@ const Planos: React.FC = () => {
   const handleManageSubscription = async () => {
     setLoadingPlan('manage');
     try {
-      const { data, error } = await supabase.functions.invoke('customer-portal');
+      const { data, error } = await supabase.functions.invoke('plenya-customer-portal');
       if (error) throw error;
       if (data?.url) window.open(data.url, '_blank');
     } catch (err: any) {

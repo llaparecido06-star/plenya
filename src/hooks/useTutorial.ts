@@ -32,7 +32,7 @@ export const useTutorial = (tutorialKey: TutorialKey) => {
 
       try {
         const { data, error } = await supabase
-          .from('profiles')
+          .from('plenya_profiles')
           .select('tutorial_progress')
           .eq('user_id', user.id)
           .single();
@@ -62,7 +62,7 @@ export const useTutorial = (tutorialKey: TutorialKey) => {
     if (!user) return;
 
     try {
-      const { error } = await supabase.rpc('complete_tutorial', {
+      const { error } = await supabase.rpc('plenya_complete_tutorial', {
         tutorial_key: tutorialKey,
       });
 

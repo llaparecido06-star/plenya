@@ -44,9 +44,9 @@ const MenopauseMonthlyTrends: React.FC = () => {
 
       // Fetch all data in parallel
       const [logsRes, flashesRes, workoutsRes] = await Promise.all([
-        supabase.from('daily_logs').select('notes').eq('user_id', user!.id).gte('log_date', startStr).lte('log_date', endStr),
-        supabase.from('hot_flash_logs').select('intensity').eq('user_id', user!.id).gte('logged_at', `${startStr}T00:00:00`).lte('logged_at', `${endStr}T23:59:59`),
-        supabase.from('workouts').select('workout_date, duration_minutes').eq('user_id', user!.id).gte('workout_date', startStr).lte('workout_date', endStr).eq('completed', true),
+        supabase.from('plenya_daily_logs').select('notes').eq('user_id', user!.id).gte('log_date', startStr).lte('log_date', endStr),
+        supabase.from('plenya_hot_flash_logs').select('intensity').eq('user_id', user!.id).gte('logged_at', `${startStr}T00:00:00`).lte('logged_at', `${endStr}T23:59:59`),
+        supabase.from('plenya_workouts').select('workout_date, duration_minutes').eq('user_id', user!.id).gte('workout_date', startStr).lte('workout_date', endStr).eq('completed', true),
       ]);
 
       // Sleep

@@ -18,7 +18,7 @@ serve(async (req) => {
   );
 
   try {
-    const stripeKey = Deno.env.get("STRIPE_SECRET_KEY");
+    const stripeKey = Deno.env.get("PLENYA_STRIPE_SECRET_KEY");
     if (!stripeKey) throw new Error("STRIPE_SECRET_KEY is not set");
 
     const authHeader = req.headers.get("Authorization");
@@ -30,7 +30,7 @@ serve(async (req) => {
 
     // Check for premium override in profile
     const { data: profile } = await supabaseClient
-      .from('profiles')
+      .from('plenya_profiles')
       .select('premium_override')
       .eq('user_id', userData.user.id)
       .single();

@@ -32,7 +32,7 @@ export const useChatMessages = () => {
     const loadMessages = async () => {
       try {
         const { data, error } = await supabase
-          .from('chat_messages')
+          .from('plenya_chat_messages')
           .select('*')
           .eq('user_id', user.id)
           .order('created_at', { ascending: true });
@@ -80,7 +80,7 @@ export const useChatMessages = () => {
     if (user) {
       try {
         const { data, error } = await supabase
-          .from('chat_messages')
+          .from('plenya_chat_messages')
           .insert({
             user_id: user.id,
             role,
@@ -121,7 +121,7 @@ export const useChatMessages = () => {
 
     try {
       const { error } = await supabase
-        .from('chat_messages')
+        .from('plenya_chat_messages')
         .delete()
         .eq('user_id', user.id);
 

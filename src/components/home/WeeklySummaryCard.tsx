@@ -51,7 +51,7 @@ const WeeklySummaryCard: React.FC = () => {
 
         // Fetch this week's logs
         const { data: thisWeekLogs, error: thisWeekError } = await supabase
-          .from('daily_logs')
+          .from('plenya_daily_logs')
           .select('mood, energy, stress, symptoms, log_date')
           .eq('user_id', user.id)
           .gte('log_date', format(weekAgo, 'yyyy-MM-dd'))
@@ -61,7 +61,7 @@ const WeeklySummaryCard: React.FC = () => {
 
         // Fetch last week's logs for comparison
         const { data: lastWeekLogs, error: lastWeekError } = await supabase
-          .from('daily_logs')
+          .from('plenya_daily_logs')
           .select('mood, energy')
           .eq('user_id', user.id)
           .gte('log_date', format(twoWeeksAgo, 'yyyy-MM-dd'))
